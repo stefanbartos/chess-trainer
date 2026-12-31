@@ -2,6 +2,7 @@
   "appName": "Šachový tréner",
   "skipToContent": "Preskočiť na obsah",
   "language": "Jazyk",
+  "languageSystem": "Systém",
   "nav": {
     "label": "Hlavná navigácia",
     "settings": "Nastavenia"

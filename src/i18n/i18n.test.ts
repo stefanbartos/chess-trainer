@@ -21,12 +21,12 @@ describe('translations', () => {
 describe('pickLanguage', () => {
   it.each([
     ['en', ['sk-SK'], 'en'],
-    [null, ['sk-SK', 'en'], 'sk'],
-    [null, ['de', 'en-GB', 'sk'], 'en'],
-    [null, ['cs-CZ', 'en'], 'sk'],
-    [null, ['de'], 'en'],
+    ['system', ['sk-SK', 'en'], 'sk'],
+    ['system', ['de', 'en-GB', 'sk'], 'en'],
+    ['system', ['cs-CZ', 'en'], 'sk'],
+    ['system', ['de'], 'en'],
     ['toString', [], 'en'],
-  ])('saved %s with browser %j gives %s', (saved, preferred, expected) => {
-    expect(pickLanguage(saved, preferred)).toBe(expected)
+  ])('choice %s with system languages %j gives %s', (choice, preferred, expected) => {
+    expect(pickLanguage(choice, preferred)).toBe(expected)
   })
 })

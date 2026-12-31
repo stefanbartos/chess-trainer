@@ -1,15 +1,16 @@
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink } from 'react-router'
-import { setLanguage } from '../i18n'
+import { setLanguage, useLanguageChoice } from '../i18n'
 import { isLanguage, languages } from '../i18n/language'
 import { modes } from '../modes'
 
 export function Header() {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
+  const choice = useLanguageChoice()
 
   return (
     <header className="border-b border-line bg-surface">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 px-4">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-3 px-4 md:gap-x-6">
         <Link to="/" className="py-3 text-lg font-bold">
           {t('appName')}
         </Link>
@@ -30,12 +31,14 @@ export function Header() {
         <div className="flex items-center gap-2">
           <select
             aria-label={t('language')}
-            value={i18n.language}
+            value={choice}
             onChange={(event) => {
-              if (isLanguage(event.target.value)) setLanguage(event.target.value)
+              const { value } = event.target
+              setLanguage(isLanguage(value) ? value : 'system')
             }}
             className="rounded-md border border-muted bg-surface px-2 py-1.5"
           >
+            <option value="system">{t('languageSystem')}</option>
             {Object.entries(languages).map(([code, name]) => (
               <option key={code} value={code} lang={code}>
                 {name}
