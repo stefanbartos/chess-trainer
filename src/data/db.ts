@@ -6,9 +6,19 @@ export interface SavedBoard {
   moves: string[]
 }
 
-/** When to repeat an opening line. Times are in milliseconds since 1970. */
+/** The first try at a puzzle. */
+export interface SavedAttempt {
+  /** Lichess puzzle id. */
+  id: string
+  puzzleRating: number
+  /** Without mistakes or hints. */
+  solved: boolean
+  at: number
+}
+
+/** When to repeat an opening line or a puzzle. Times are in milliseconds since 1970. */
 export interface SavedReview {
-  /** Opening and line, for example "italian/quiet". */
+  /** Opening and line, for example "italian/quiet", or a Lichess puzzle id. */
   id: string
   due: number
   lastReview: number
@@ -24,7 +34,10 @@ export interface SavedReview {
 export const db = new Dexie('chess-trainer') as Dexie & {
   boards: EntityTable<SavedBoard, 'id'>
   openingReviews: EntityTable<SavedReview, 'id'>
+  puzzleAttempts: EntityTable<SavedAttempt, 'id'>
+  puzzleReviews: EntityTable<SavedReview, 'id'>
 }
 
 db.version(1).stores({ boards: 'id' })
 db.version(2).stores({ openingReviews: 'id' })
+db.version(3).stores({ puzzleAttempts: 'id', puzzleReviews: 'id' })

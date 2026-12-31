@@ -9,7 +9,8 @@
   },
   "home": {
     "title": "Zlepšujte sa v šachu, každý deň o kúsok",
-    "intro": "Krátke cvičenia pre začiatočníkov a mierne pokročilých. Účet nepotrebujete."
+    "intro": "Krátke cvičenia pre začiatočníkov a mierne pokročilých. Účet nepotrebujete.",
+    "due": "Na opakovanie: {{due}}"
   },
   "modes": {
     "tactics": {
@@ -134,5 +135,57 @@
     "nextReview": "Ďalšie opakovanie: {{date}}",
     "again": "Precvičiť znova",
     "saveFailed": "Prehliadač nedovoľuje ukladať postup, preto sa toto opakovanie nezapísalo."
+  },
+  "tactics": {
+    "rating": "Váš rating v úlohách:",
+    "theme": "Téma",
+    "allThemes": "Všetky témy",
+    "next": "Ďalšia úloha",
+    "newRating": "Váš rating: {{rating}} ({{change}}).",
+    "willReturn": "Táto úloha sa vráti na opakovanie.",
+    "noneLeft": "Vyskúšali ste tu už všetky úlohy. Vyberte si inú tému.",
+    "loadFailed": "Úlohy sa nepodarilo načítať. Skontrolujte pripojenie.",
+    "retry": "Skúsiť znova",
+    "reviewDue_one": "{{count}} úloha na opakovanie",
+    "reviewDue_few": "{{count}} úlohy na opakovanie",
+    "reviewDue_many": "{{count}} úlohy na opakovanie",
+    "reviewDue_other": "{{count}} úloh na opakovanie",
+    "reviewTitle": "Opakovanie úloh",
+    "position": "Úloha {{index}} z {{total}}",
+    "nothingDue": "Dnes nemáte čo opakovať.",
+    "newPuzzles": "Nové úlohy",
+    "learned": "Túto úlohu už ovládate, preto sa nevráti."
+  },
+  "puzzle": {
+    "find": {
+      "white": "Nájdite najlepší ťah bieleho",
+      "black": "Nájdite najlepší ťah čierneho"
+    },
+    "keepGoing": "Dobre, pokračujte",
+    "wrong": "Toto nie je najlepší ťah. Skúste to znova.",
+    "solved": "Vyriešené!",
+    "solvedWithHelp": "Vyriešené s pomocou",
+    "showPiece": "Ukázať figúru",
+    "showMove": "Ukázať ťah",
+    "hintNote": "Nápoveda sa počíta ako chyba.",
+    "themes": "Témy: {{themes}}",
+    "difficulty": "Obtiažnosť: {{rating}}",
+    "lichess": "Otvoriť na Lichess"
+  },
+  "themes": {
+    "mateIn1": "Mat 1. ťahom",
+    "mateIn2": "Mat 2. ťahom",
+    "mateIn3": "Mat 3. ťahom",
+    "fork": "Vidlička",
+    "pin": "Väzba",
+    "skewer": "Röntgen",
+    "discoveredAttack": "Odkrytý útok",
+    "hangingPiece": "Nekrytá figúra",
+    "trappedPiece": "Chytená figúra",
+    "deflection": "Odlákanie",
+    "backRankMate": "Mat na poslednom rade",
+    "smotheredMate": "Dusený mat",
+    "sacrifice": "Obeť",
+    "promotion": "Premena pešiaka"
   }
 }

@@ -11,6 +11,8 @@ import { OpeningLinePage } from './pages/OpeningLinePage'
 import { OpeningReview } from './pages/OpeningReview'
 import { Openings } from './pages/Openings'
 import { Settings } from './pages/Settings'
+import { Tactics } from './pages/Tactics'
+import { TacticsReview } from './pages/TacticsReview'
 
 export function App() {
   const { t } = useTranslation()
@@ -33,9 +35,11 @@ export function App() {
       <main ref={main} id="main" tabIndex={-1} className="mx-auto max-w-5xl px-4 py-8 outline-none">
         <Routes>
           <Route index element={<Home />} />
-          {(['tactics', 'lessons', 'endgames'] as const).map((id) => (
+          {(['lessons', 'endgames'] as const).map((id) => (
             <Route key={id} path={id} element={<ComingSoon mode={id} />} />
           ))}
+          <Route path="tactics" element={<Tactics />} />
+          <Route path="tactics/review" element={<TacticsReview />} />
           <Route path="openings" element={<Openings />} />
           <Route path="openings/review" element={<OpeningReview />} />
           <Route path="openings/:opening" element={<OpeningDetail />} />

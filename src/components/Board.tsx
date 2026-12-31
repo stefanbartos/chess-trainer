@@ -6,7 +6,7 @@ import type { Api } from '@lichess-org/chessground/api'
 import { type Chess, normalizeMove } from 'chessops/chess'
 import { chessgroundDests, chessgroundMove } from 'chessops/compat'
 import { makeFen } from 'chessops/fen'
-import type { Color, Move, NormalMove } from 'chessops/types'
+import type { Color, Move, NormalMove, Square } from 'chessops/types'
 import { makeSquare, parseUci } from 'chessops/util'
 import { useEffect, useReducer, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -24,8 +24,8 @@ interface Props {
   onMove: (move: Move) => boolean | void
   /** Set to false to stop the user from moving. */
   movable?: boolean
-  /** Move to point out with an arrow. */
-  hint?: Move
+  /** Move to point out with an arrow, or a square to circle. */
+  hint?: Move | Square
 }
 
 /** Board for mouse and touch. Pair it with MoveInput so it also works from the keyboard. */
@@ -51,7 +51,8 @@ export function Board({ position, orientation, lastMove, onMove, movable = true,
   }, [])
 
   useEffect(() => {
-    const [from, to] = hint ? chessgroundMove(hint) : []
+    const [from, to] =
+      typeof hint === 'number' ? [makeSquare(hint)] : hint ? chessgroundMove(hint) : []
     board.current?.set({
       fen: makeFen(position.toSetup()),
       orientation,
@@ -70,7 +71,7 @@ export function Board({ position, orientation, lastMove, onMove, movable = true,
           },
         },
       },
-      drawable: { autoShapes: from && to ? [{ orig: from, dest: to, brush: 'green' }] : [] },
+      drawable: { autoShapes: from ? [{ orig: from, dest: to, brush: 'green' }] : [] },
     })
   }, [position, orientation, lastMove, onMove, movable, hint, resyncs])
 
