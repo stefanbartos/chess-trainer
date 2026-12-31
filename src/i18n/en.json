@@ -1,0 +1,35 @@
+{
+  "appName": "Chess Trainer",
+  "skipToContent": "Skip to content",
+  "language": "Language",
+  "comingSoon": "This section is not ready yet.",
+  "nav": { "label": "Main", "settings": "Settings" },
+  "home": {
+    "title": "Get better at chess, a little every day",
+    "intro": "Short exercises for beginners and improving players. No account needed."
+  },
+  "modes": {
+    "tactics": {
+      "title": "Tactics",
+      "description": "Find the winning move in puzzles matched to your level."
+    },
+    "lessons": {
+      "title": "Lessons",
+      "description": "Learn the rules, the basic mates and your first tactics."
+    },
+    "openings": {
+      "title": "Openings",
+      "description": "Remember common openings and the ideas behind them."
+    },
+    "endgames": {
+      "title": "Endgames",
+      "description": "Practise key endgame positions against the computer."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "theme": "Theme",
+    "themes": { "system": "Same as device", "light": "Light", "dark": "Dark" }
+  },
+  "notFound": { "title": "Page not found", "home": "Go to the home page" }
+}
