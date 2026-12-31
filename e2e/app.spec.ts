@@ -20,6 +20,7 @@ test.describe('Slovak browser', () => {
       '',
       'tactics',
       'lessons',
+      'lessons/castling',
       'openings',
       'openings/italian',
       'openings/italian/quiet',

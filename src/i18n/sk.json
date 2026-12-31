@@ -2,7 +2,6 @@
   "appName": "Šachový tréner",
   "skipToContent": "Preskočiť na obsah",
   "language": "Jazyk",
-  "comingSoon": "Táto sekcia ešte nie je hotová.",
   "nav": {
     "label": "Hlavná navigácia",
     "settings": "Nastavenia"
@@ -201,7 +200,6 @@
       "winPawn": "Získajte posledného pešiaka.",
       "draw": "Udržte remízu."
     },
-    "completed": "Zvládnuté",
     "all": "Všetky koncovky",
     "next": "Ďalej: {{name}}",
     "thinking": "Počítač premýšľa",
@@ -220,5 +218,23 @@
         "drawn": "Je to remíza, ale dalo sa vyhrať. Vráťte ťah alebo začnite odznova."
       }
     }
+  },
+  "completed": "Zvládnuté",
+  "lessons": {
+    "intro": "Krátke interaktívne lekcie, od pohybu figúr až po prvé taktické motívy.",
+    "groups": {
+      "pieces": "Ako sa pohybujú figúry",
+      "rules": "Pravidlá",
+      "tactics": "Prvá taktika"
+    },
+    "step": "Krok {{index}} z {{total}}",
+    "right": "Správne!",
+    "wrong": "Tento ťah nie. Prečítajte si zadanie a skúste to znova.",
+    "followArrow": "Tento ťah nie. Riaďte sa šípkou.",
+    "continue": "Pokračovať",
+    "finished": "Lekcia je hotová",
+    "all": "Všetky lekcie",
+    "next": "Ďalšia lekcia: {{name}}",
+    "toTactics": "Teraz skúste úlohy"
   }
 }

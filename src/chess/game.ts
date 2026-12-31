@@ -1,8 +1,8 @@
 import { Chess } from 'chessops/chess'
 import { parseFen } from 'chessops/fen'
-import { makeSanAndPlay } from 'chessops/san'
+import { makeSanAndPlay, parseSan } from 'chessops/san'
 import type { Move } from 'chessops/types'
-import { parseUci } from 'chessops/util'
+import { makeUci, parseUci } from 'chessops/util'
 
 export interface Game {
   position: Chess
@@ -22,6 +22,17 @@ export function replay(moves: readonly string[], fen?: string): Game | null {
     game.lastMove = move
   }
   return game
+}
+
+/** Turns moves in English notation, such as "e4 e5 Nf3", into UCI moves for `replay`. */
+export function sanToUci(moves: string, fen?: string): string[] {
+  const { position } = replay([], fen)!
+  return moves.split(' ').map((san) => {
+    const move = parseSan(position, san)
+    if (!move) throw new Error(`Illegal move ${san} in ${moves}`)
+    position.play(move)
+    return makeUci(move)
+  })
 }
 
 export type Status =

@@ -4,7 +4,7 @@ A web app for practising chess, in Slovak and English. It runs entirely in the b
 
 Live site: https://stefanbartos.github.io/chess-trainer/
 
-Tactics puzzles, openings and endgames are ready. Lessons are planned. The app also has a free board, progress backup, both languages and light and dark themes.
+It has lessons for beginners, tactics puzzles, openings and endgames. The app also has a free board, progress backup, both languages and light and dark themes.
 
 ## Development
 

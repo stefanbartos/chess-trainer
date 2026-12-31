@@ -30,7 +30,8 @@ export interface SavedReview {
   state: 0 | 1 | 2 | 3
 }
 
-export interface SavedEndgame {
+/** A completed endgame or lesson. */
+export interface SavedCompletion {
   id: string
   completedAt: number
 }
@@ -41,10 +42,12 @@ export const db = new Dexie('chess-trainer') as Dexie & {
   openingReviews: EntityTable<SavedReview, 'id'>
   puzzleAttempts: EntityTable<SavedAttempt, 'id'>
   puzzleReviews: EntityTable<SavedReview, 'id'>
-  endgames: EntityTable<SavedEndgame, 'id'>
+  endgames: EntityTable<SavedCompletion, 'id'>
+  lessons: EntityTable<SavedCompletion, 'id'>
 }
 
 db.version(1).stores({ boards: 'id' })
 db.version(2).stores({ openingReviews: 'id' })
 db.version(3).stores({ puzzleAttempts: 'id', puzzleReviews: 'id' })
 db.version(4).stores({ endgames: 'id' })
+db.version(5).stores({ lessons: 'id' })

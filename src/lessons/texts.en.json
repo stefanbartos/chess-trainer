@@ -1,0 +1,270 @@
+{
+  "rook": {
+    "name": "Rook",
+    "steps": [
+      {
+        "task": "The rook moves in straight lines, as far as it likes. Move it up to the marked square.",
+        "done": "Up and down is one way the rook can go."
+      },
+      {
+        "task": "The rook also moves sideways. Move it to the marked square.",
+        "done": "In one move the rook goes in one direction only: up, down, left or right."
+      },
+      {
+        "task": "A piece captures by moving to a square where the other side has a piece. Take the knight.",
+        "done": "The captured piece leaves the board and the rook stands in its place."
+      },
+      {
+        "task": "The rook cannot jump over other pieces. Take the piece it can reach.",
+        "done": "Your own pawn was blocking the way to the rook, but the path to the knight was free."
+      }
+    ]
+  },
+  "bishop": {
+    "name": "Bishop",
+    "steps": [
+      {
+        "task": "The bishop moves diagonally, as far as it likes. Move it to the marked square.",
+        "done": "The square it left and the square it reached have the same colour. That is always so."
+      },
+      {
+        "task": "Take the knight with the bishop.",
+        "done": "The bishop captures the same way it moves, and it cannot jump over pieces either."
+      },
+      {
+        "task": "You have two bishops, one on dark squares and one on light squares. Take the rook with the right one.",
+        "done": "The rook stood on a dark square, so only the dark-squared bishop could reach it."
+      }
+    ]
+  },
+  "queen": {
+    "name": "Queen",
+    "steps": [
+      {
+        "task": "The queen can move like a rook. Move her up to the marked square.",
+        "done": "She goes as far as she likes in a straight line."
+      },
+      {
+        "task": "The queen can also move like a bishop. Move her diagonally to the marked square.",
+        "done": "Rook and bishop in one: the queen is the strongest piece."
+      },
+      {
+        "task": "The queen can take the knight or the rook. One of them is protected by a pawn. Take the other one.",
+        "done": "If you had taken the knight, the pawn would have taken your queen."
+      }
+    ]
+  },
+  "knight": {
+    "name": "Knight",
+    "steps": [
+      {
+        "task": "The knight moves in an L shape: two squares straight, then one to the side. Move it to the marked square.",
+        "done": "The knight always lands on a square of the other colour."
+      },
+      {
+        "task": "The knight is the only piece that can jump over others. Jump to the marked square.",
+        "done": "It does not matter which pieces stand in between."
+      },
+      {
+        "task": "The knight can take only one of the two black pieces. Find out which one.",
+        "done": "The rook was exactly one L-shaped jump away."
+      }
+    ]
+  },
+  "king": {
+    "name": "King",
+    "steps": [
+      {
+        "task": "The king moves one square in any direction. Move it to the marked square.",
+        "done": "The king is slow, but it is the most important piece. If you lose it, you lose the game."
+      },
+      {
+        "task": "It can move diagonally too. Move the king to the marked square.",
+        "done": "One square, any direction."
+      },
+      {
+        "task": "The king must never step onto a square that is under attack. Take the knight that is not protected.",
+        "done": "The other knight was protected by a pawn, so the king was not allowed to take it."
+      }
+    ]
+  },
+  "pawn": {
+    "name": "Pawn",
+    "steps": [
+      {
+        "task": "A pawn moves straight ahead. From its starting square it may go two squares. Try it.",
+        "done": "It may also go just one square. Pawns never move backwards."
+      },
+      {
+        "task": "Later the pawn moves only one square at a time. Move it to the marked square.",
+        "done": "One square ahead."
+      },
+      {
+        "task": "The pawn is blocked by the pawn in front of it. But it captures differently: one square diagonally ahead. Take the knight.",
+        "done": "The pawn is the only piece that captures differently from the way it moves."
+      }
+    ]
+  },
+  "check": {
+    "name": "Check",
+    "steps": [
+      {
+        "task": "When you attack the king, it is check. Give check with the rook.",
+        "done": "The other side must now do something about the check."
+      },
+      {
+        "task": "Give check with the bishop.",
+        "done": "The bishop attacks the king along the diagonal."
+      },
+      {
+        "task": "Give check with the knight.",
+        "done": "Nobody can stand in the way of a check from a knight, because it jumps."
+      }
+    ]
+  },
+  "escape": {
+    "name": "Getting out of check",
+    "steps": [
+      {
+        "task": "You are in check from the rook. The first way out is to move away. Move the king to a safe square.",
+        "done": "The king left the file on which the rook was attacking it."
+      },
+      {
+        "task": "The second way is to block. The king has nowhere to go, so put the bishop in between.",
+        "done": "The bishop shields the king, and the king protects the bishop."
+      },
+      {
+        "task": "The third way is to take the attacking piece. Take the bishop with the knight.",
+        "done": "This is often the best way, because you also win a piece."
+      }
+    ]
+  },
+  "mate": {
+    "name": "Checkmate",
+    "steps": [
+      {
+        "task": "If the king is in check and has no way out, it is checkmate and the game is over. Give mate with the rook.",
+        "done": "The king's own pawns took away its escape squares. This is called a back-rank mate."
+      },
+      {
+        "task": "One rook guards the seventh rank. Give mate with the other one.",
+        "done": "One rook gives check, the other does not let the king escape."
+      },
+      {
+        "task": "The bishop is aiming at a weak square next to the king. Give mate with the queen.",
+        "done": "The king cannot take the queen, because the bishop protects her. This is the well-known scholar's mate."
+      }
+    ]
+  },
+  "stalemate": {
+    "name": "Stalemate",
+    "steps": [
+      {
+        "task": "If a player has no legal move but is not in check, it is stalemate and the game is a draw. Moving the queen to c7 would be stalemate here. Give mate instead.",
+        "done": "When you are winning, always check that the other side still has a move."
+      },
+      {
+        "task": "Careful, moving the queen to g6 would be stalemate. Find the mate.",
+        "done": "The king protects the queen, so she can stand right next to the other king."
+      }
+    ]
+  },
+  "castling": {
+    "name": "Castling",
+    "steps": [
+      {
+        "task": "Castling is a move of the king and rook together. The king goes two squares towards the rook, and the rook jumps over it. Castle: move the king to g1.",
+        "done": "This is kingside castling. The king is safe and the rook joins the game."
+      },
+      {
+        "task": "You can castle to the other side too. Move the king to c1.",
+        "done": "This is queenside castling. The king again moved two squares."
+      },
+      {
+        "task": "The king must not be in check, pass over an attacked square or land on one. The rook on f8 attacks f1. Castle to the side where it is allowed.",
+        "done": "You can castle only if neither the king nor that rook has moved yet, and no piece stands between them."
+      }
+    ]
+  },
+  "en-passant": {
+    "name": "En passant",
+    "steps": [
+      {
+        "task": "The black pawn has just gone two squares and stands next to yours. You can take it as if it had gone only one. Take it by moving your pawn to d6.",
+        "done": "This capture is called en passant, which is French for \"in passing\"."
+      },
+      {
+        "task": "Now from the beginning. Move your pawn to e5 and wait for what Black does.",
+        "done": "You can take en passant only straight away. One move later it is no longer allowed."
+      }
+    ]
+  },
+  "promotion": {
+    "name": "Promotion",
+    "steps": [
+      {
+        "task": "A pawn that reaches the last rank turns into another piece. Promote it to a queen.",
+        "done": "You can choose a queen, rook, bishop or knight. The queen is almost always best."
+      },
+      {
+        "task": "A pawn can promote while capturing too. Take the rook and choose a queen.",
+        "done": "You won a rook and got a new queen in one move."
+      },
+      {
+        "task": "Sometimes a knight is better. Promote to a knight, give check and attack the queen at the same time.",
+        "done": "The king had to move, so you won the queen."
+      }
+    ]
+  },
+  "values": {
+    "name": "What pieces are worth",
+    "steps": [
+      {
+        "task": "A pawn is worth 1, a knight and a bishop 3, a rook 5 and a queen 9. Take the most valuable piece you can.",
+        "done": "The queen was worth 9 points and nobody was protecting her."
+      },
+      {
+        "task": "Before you capture, check whether the piece is protected. Take the one that is free.",
+        "done": "The pawn on c6 was protected, so you would have lost a rook for a pawn."
+      },
+      {
+        "task": "The rook is protected, but it is worth more than your knight. Take it.",
+        "done": "Even if Black takes back, you gave 3 points and got 5."
+      }
+    ]
+  },
+  "fork": {
+    "name": "Fork",
+    "steps": [
+      {
+        "task": "A fork is an attack on two pieces at once. Attack the king and the rook with the knight, then take the rook.",
+        "done": "The king had to get out of check, so there was no time to save the rook."
+      },
+      {
+        "task": "Pawns can fork too. Attack two pieces with the pawn and take the one that stays.",
+        "done": "Black could save only one of them."
+      },
+      {
+        "task": "Give check with the queen so that you also attack the rook. Then take it.",
+        "done": "You won the rook, and it was mate as well."
+      }
+    ]
+  },
+  "pin": {
+    "name": "Pin",
+    "steps": [
+      {
+        "task": "A pinned piece cannot move, because it would expose a more important one. Pin the knight to the king with the rook.",
+        "done": "The knight must not leave the file. That would put its own king in check."
+      },
+      {
+        "task": "The bishop is pinning the knight. A pinned piece cannot run away, so attack it with the pawn.",
+        "done": "The pawn takes the knight on the next move."
+      },
+      {
+        "task": "Pin the queen to the king with the bishop, then take her.",
+        "done": "The pawn protected the bishop. Even if the queen had taken it, you would have won her."
+      }
+    ]
+  }
+}

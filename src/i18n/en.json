@@ -2,7 +2,6 @@
   "appName": "Chess Trainer",
   "skipToContent": "Skip to content",
   "language": "Language",
-  "comingSoon": "This section is not ready yet.",
   "nav": {
     "label": "Main",
     "settings": "Settings"
@@ -195,7 +194,6 @@
       "winPawn": "Win the last pawn.",
       "draw": "Hold the draw."
     },
-    "completed": "Completed",
     "all": "All endgames",
     "next": "Next: {{name}}",
     "thinking": "The computer is thinking",
@@ -214,5 +212,23 @@
         "drawn": "It is a draw, but you could have won. Take the move back or start over."
       }
     }
+  },
+  "completed": "Completed",
+  "lessons": {
+    "intro": "Short interactive lessons, from how the pieces move to your first tactics.",
+    "groups": {
+      "pieces": "How the pieces move",
+      "rules": "Rules",
+      "tactics": "First tactics"
+    },
+    "step": "Step {{index}} of {{total}}",
+    "right": "Right!",
+    "wrong": "Not this move. Read the task and try again.",
+    "followArrow": "Not this move. Follow the arrow.",
+    "continue": "Continue",
+    "finished": "Lesson finished",
+    "all": "All lessons",
+    "next": "Next lesson: {{name}}",
+    "toTactics": "Now try some puzzles"
   }
 }
