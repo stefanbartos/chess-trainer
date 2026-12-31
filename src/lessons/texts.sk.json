@@ -1,0 +1,270 @@
+{
+  "rook": {
+    "name": "Veža",
+    "steps": [
+      {
+        "task": "Veža sa pohybuje rovno, o ľubovoľný počet polí. Posuňte ju hore na označené pole.",
+        "done": "Hore a dole je jeden zo smerov, ktorými sa veža pohybuje."
+      },
+      {
+        "task": "Veža chodí aj do strán. Posuňte ju na označené pole.",
+        "done": "V jednom ťahu ide veža iba jedným smerom: hore, dole, doľava alebo doprava."
+      },
+      {
+        "task": "Figúra berie tak, že sa postaví na pole, kde stojí súperova figúra. Vezmite jazdca.",
+        "done": "Zobratá figúra odíde zo šachovnice a veža stojí na jej mieste."
+      },
+      {
+        "task": "Veža nemôže preskakovať iné figúry. Vezmite tú figúru, na ktorú dosiahne.",
+        "done": "Cestu k veži blokoval váš vlastný pešiak, ale cesta k jazdcovi bola voľná."
+      }
+    ]
+  },
+  "bishop": {
+    "name": "Strelec",
+    "steps": [
+      {
+        "task": "Strelec sa pohybuje šikmo, o ľubovoľný počet polí. Posuňte ho na označené pole.",
+        "done": "Pole, z ktorého odišiel, a pole, na ktoré prišiel, majú rovnakú farbu. Tak je to vždy."
+      },
+      {
+        "task": "Vezmite strelcom jazdca.",
+        "done": "Strelec berie rovnako, ako chodí, a ani on nemôže preskakovať figúry."
+      },
+      {
+        "task": "Máte dvoch strelcov, jedného na tmavých a druhého na svetlých poliach. Vezmite vežu tým správnym.",
+        "done": "Veža stála na tmavom poli, preto na ňu dosiahol iba čiernopoľný strelec."
+      }
+    ]
+  },
+  "queen": {
+    "name": "Dáma",
+    "steps": [
+      {
+        "task": "Dáma môže chodiť ako veža. Posuňte ju hore na označené pole.",
+        "done": "Rovno ide tak ďaleko, ako chce."
+      },
+      {
+        "task": "Dáma môže chodiť aj ako strelec. Posuňte ju šikmo na označené pole.",
+        "done": "Veža a strelec v jednom: dáma je najsilnejšia figúra."
+      },
+      {
+        "task": "Dáma môže vziať jazdca alebo vežu. Jednu z týchto figúr kryje pešiak. Vezmite tú druhú.",
+        "done": "Keby ste vzali jazdca, pešiak by vzal vašu dámu."
+      }
+    ]
+  },
+  "knight": {
+    "name": "Jazdec",
+    "steps": [
+      {
+        "task": "Jazdec chodí v tvare písmena L: dve polia rovno a potom jedno do strany. Posuňte ho na označené pole.",
+        "done": "Jazdec vždy skončí na poli opačnej farby."
+      },
+      {
+        "task": "Jazdec ako jediný môže preskakovať iné figúry. Skočte na označené pole.",
+        "done": "Nezáleží na tom, aké figúry stoja medzi tým."
+      },
+      {
+        "task": "Jazdec môže vziať iba jednu z dvoch čiernych figúr. Zistite ktorú.",
+        "done": "Veža bola vzdialená presne jeden skok v tvare L."
+      }
+    ]
+  },
+  "king": {
+    "name": "Kráľ",
+    "steps": [
+      {
+        "task": "Kráľ sa pohybuje o jedno pole ktorýmkoľvek smerom. Posuňte ho na označené pole.",
+        "done": "Kráľ je pomalý, ale je najdôležitejší. Kto stratí kráľa, prehráva partiu."
+      },
+      {
+        "task": "Môže ísť aj šikmo. Posuňte kráľa na označené pole.",
+        "done": "O jedno pole, ktorýmkoľvek smerom."
+      },
+      {
+        "task": "Kráľ nesmie vstúpiť na napadnuté pole. Vezmite jazdca, ktorý nie je krytý.",
+        "done": "Druhého jazdca kryl pešiak, preto ho kráľ vziať nesmel."
+      }
+    ]
+  },
+  "pawn": {
+    "name": "Pešiak",
+    "steps": [
+      {
+        "task": "Pešiak ide rovno dopredu. Zo základného postavenia môže ísť o dve polia. Vyskúšajte to.",
+        "done": "Mohol by ísť aj o jedno pole. Pešiaci nikdy nechodia dozadu."
+      },
+      {
+        "task": "Neskôr ide pešiak vždy iba o jedno pole. Posuňte ho na označené pole.",
+        "done": "O jedno pole dopredu."
+      },
+      {
+        "task": "Pešiakovi stojí v ceste iný pešiak. Berie však inak, ako chodí: o jedno pole šikmo dopredu. Vezmite jazdca.",
+        "done": "Pešiak ako jediný berie inak, ako chodí."
+      }
+    ]
+  },
+  "check": {
+    "name": "Šach",
+    "steps": [
+      {
+        "task": "Keď napadnete kráľa, je to šach. Dajte šach vežou.",
+        "done": "Súper musí teraz na šach odpovedať."
+      },
+      {
+        "task": "Dajte šach strelcom.",
+        "done": "Strelec napáda kráľa po diagonále."
+      },
+      {
+        "task": "Dajte šach jazdcom.",
+        "done": "Pred šach jazdcom sa nedá nič postaviť, pretože jazdec preskakuje figúry."
+      }
+    ]
+  },
+  "escape": {
+    "name": "Obrana proti šachu",
+    "steps": [
+      {
+        "task": "Veža vám dáva šach. Prvá možnosť je odísť. Posuňte kráľa na bezpečné pole.",
+        "done": "Kráľ odišiel zo stĺpca, na ktorom ho veža napádala."
+      },
+      {
+        "task": "Druhá možnosť je zakryť sa. Kráľ nemá kam ísť, preto postavte strelca medzi neho a vežu.",
+        "done": "Strelec zakrýva kráľa a kráľ kryje strelca."
+      },
+      {
+        "task": "Tretia možnosť je vziať figúru, ktorá dáva šach. Vezmite strelca jazdcom.",
+        "done": "Často je to najlepšie riešenie, lebo zároveň získate figúru."
+      }
+    ]
+  },
+  "mate": {
+    "name": "Mat",
+    "steps": [
+      {
+        "task": "Ak je kráľ v šachu a nemá žiadnu obranu, je to mat a partia sa končí. Dajte mat vežou.",
+        "done": "Kráľovi vzali únikové polia jeho vlastní pešiaci. Hovorí sa tomu mat na poslednom rade."
+      },
+      {
+        "task": "Jedna veža stráži siedmy rad. Dajte mat tou druhou.",
+        "done": "Jedna veža dáva šach, druhá nepustí kráľa preč."
+      },
+      {
+        "task": "Strelec mieri na slabé pole vedľa kráľa. Dajte mat dámou.",
+        "done": "Kráľ nemôže vziať dámu, lebo ju kryje strelec. Je to známy šustermat."
+      }
+    ]
+  },
+  "stalemate": {
+    "name": "Pat",
+    "steps": [
+      {
+        "task": "Ak hráč nemá žiadny možný ťah, ale nie je v šachu, je to pat a partia sa končí remízou. Ťah dámou na c7 by tu bol pat. Dajte radšej mat.",
+        "done": "Keď vyhrávate, vždy skontrolujte, či má súper ešte nejaký ťah."
+      },
+      {
+        "task": "Pozor, ťah dámou na g6 by bol pat. Nájdite mat.",
+        "done": "Dámu kryje kráľ, preto môže stáť hneď vedľa súperovho kráľa."
+      }
+    ]
+  },
+  "castling": {
+    "name": "Rošáda",
+    "steps": [
+      {
+        "task": "Rošáda je spoločný ťah kráľa a veže. Kráľ sa posunie o dve polia smerom k veži a veža ho preskočí. Urobte rošádu: posuňte kráľa na g1.",
+        "done": "Toto je malá rošáda. Kráľ je v bezpečí a veža sa zapája do hry."
+      },
+      {
+        "task": "Rošádu možno urobiť aj na druhú stranu. Posuňte kráľa na c1.",
+        "done": "Toto je veľká rošáda. Kráľ sa opäť posunul o dve polia."
+      },
+      {
+        "task": "Kráľ nesmie byť v šachu, prejsť cez napadnuté pole ani naň vstúpiť. Veža na f8 napáda pole f1. Urobte rošádu na tú stranu, kde je dovolená.",
+        "done": "Rošádu môžete urobiť, iba ak sa kráľ ani táto veža ešte nepohli a nestojí medzi nimi žiadna figúra."
+      }
+    ]
+  },
+  "en-passant": {
+    "name": "Branie mimochodom",
+    "steps": [
+      {
+        "task": "Čierny pešiak práve postúpil o dve polia a stojí vedľa vášho. Môžete ho vziať, akoby postúpil iba o jedno. Vezmite ho ťahom pešiaka na d6.",
+        "done": "Tomuto ťahu sa hovorí branie mimochodom, po francúzsky en passant."
+      },
+      {
+        "task": "Teraz od začiatku. Posuňte pešiaka na e5 a počkajte, čo urobí čierny.",
+        "done": "Mimochodom môžete brať iba hneď. O ťah neskôr to už nie je dovolené."
+      }
+    ]
+  },
+  "promotion": {
+    "name": "Premena pešiaka",
+    "steps": [
+      {
+        "task": "Pešiak, ktorý dôjde na posledný rad, sa premení na inú figúru. Premeňte ho na dámu.",
+        "done": "Môžete si vybrať dámu, vežu, strelca alebo jazdca. Takmer vždy je najlepšia dáma."
+      },
+      {
+        "task": "Pešiak sa môže premeniť aj pri braní. Vezmite vežu a vyberte si dámu.",
+        "done": "Jedným ťahom ste získali vežu aj novú dámu."
+      },
+      {
+        "task": "Niekedy je lepší jazdec. Premeňte pešiaka na jazdca, dajte šach a zároveň napadnite dámu.",
+        "done": "Kráľ musel odísť, a tak ste získali dámu."
+      }
+    ]
+  },
+  "values": {
+    "name": "Hodnota figúr",
+    "steps": [
+      {
+        "task": "Pešiak má hodnotu 1, jazdec a strelec 3, veža 5 a dáma 9. Vezmite najcennejšiu figúru, akú môžete.",
+        "done": "Dáma mala hodnotu 9 a nikto ju nekryl."
+      },
+      {
+        "task": "Skôr než niečo vezmete, skontrolujte, či to nie je kryté. Vezmite to, čo je zadarmo.",
+        "done": "Pešiak na c6 bol krytý, takže by ste stratili vežu za pešiaka."
+      },
+      {
+        "task": "Veža je krytá, ale má väčšiu hodnotu ako váš jazdec. Vezmite ju.",
+        "done": "Aj keď vám čierny jazdca vezme, dali ste 3 body a získali 5."
+      }
+    ]
+  },
+  "fork": {
+    "name": "Vidlička",
+    "steps": [
+      {
+        "task": "Vidlička je útok na dve figúry naraz. Napadnite jazdcom kráľa aj vežu a potom vežu vezmite.",
+        "done": "Kráľ musel odísť zo šachu, a tak nezostal čas zachrániť vežu."
+      },
+      {
+        "task": "Vidličku môže dať aj pešiak. Napadnite ním dve figúry a vezmite tú, ktorá zostane.",
+        "done": "Čierny mohol zachrániť iba jednu z nich."
+      },
+      {
+        "task": "Dajte šach dámou tak, aby ste zároveň napadli vežu. Potom ju vezmite.",
+        "done": "Získali ste vežu a navyše je to mat."
+      }
+    ]
+  },
+  "pin": {
+    "name": "Väzba",
+    "steps": [
+      {
+        "task": "Viazaná figúra sa nemôže pohnúť, lebo by odkryla dôležitejšiu. Priviažte vežou jazdca ku kráľovi.",
+        "done": "Jazdec nesmie opustiť stĺpec. Jeho vlastný kráľ by sa ocitol v šachu."
+      },
+      {
+        "task": "Strelec viaže jazdca. Viazaná figúra nemôže utiecť, preto ju napadnite pešiakom.",
+        "done": "V ďalšom ťahu pešiak jazdca vezme."
+      },
+      {
+        "task": "Priviažte strelcom dámu ku kráľovi a potom ju vezmite.",
+        "done": "Strelca kryl pešiak. Aj keby ho dáma vzala, získali by ste ju."
+      }
+    ]
+  }
+}

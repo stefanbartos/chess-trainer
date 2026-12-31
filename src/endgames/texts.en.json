@@ -1,0 +1,62 @@
+{
+  "two-rooks": {
+    "name": "Two rooks",
+    "idea": "The rooks take turns. One guards a rank so that the king cannot cross it, the other gives check on the next one. If the king attacks a rook, move it to the far side of the same rank."
+  },
+  "queen": {
+    "name": "Queen and king",
+    "idea": "Use the queen to make the king's space smaller until it reaches the edge. Then bring your own king closer and give mate. Watch out for stalemate: the king must always have a move until you give check."
+  },
+  "rook": {
+    "name": "Rook and king",
+    "idea": "The rook cuts the king off, and your king helps to push it to the edge. When the kings stand opposite each other, a check with the rook drives the other king back. If you need to pass the move, make a quiet move with the rook."
+  },
+  "two-bishops": {
+    "name": "Two bishops",
+    "idea": "Bishops side by side control two neighbouring diagonals that the king cannot cross. Together with your king, push it to the edge and then into a corner. This one needs patience."
+  },
+  "square": {
+    "name": "Rule of the square",
+    "idea": "Imagine a square from the pawn to the promotion rank. If the other king cannot step into it, the pawn gets through on its own. Check whether you need your king, and do not waste time."
+  },
+  "key-squares": {
+    "name": "King in front of the pawn",
+    "idea": "The king goes first, the pawn follows. When your king reaches the sixth rank in front of the pawn, the pawn will promote. Try to have the kings face each other with the other side to move."
+  },
+  "opposition": {
+    "name": "Defending with the opposition",
+    "idea": "You are a pawn down, but you can draw. Stand opposite the other king with one square between you, so that it has to give way. When you must step back, go straight back, in front of the pawn."
+  },
+  "rook-pawn": {
+    "name": "Pawn on the edge",
+    "idea": "A pawn on the a-file or h-file is the hardest to promote. Get your king to the corner in front of the pawn, or shut the other king in on the edge, and it is a draw."
+  },
+  "outside-pawn": {
+    "name": "Outside passed pawn",
+    "idea": "The pawn on the a-file lures the other king away. While it runs after the pawn, your king takes the pawn on the other side and leads your last pawn to promotion."
+  },
+  "wrong-bishop": {
+    "name": "Wrong bishop",
+    "idea": "The bishop does not control the corner square where the pawn would promote. Get your king to that corner and stay there. Nobody can drive it out, and the game ends in stalemate."
+  },
+  "rook-vs-pawn": {
+    "name": "Rook against a pawn",
+    "idea": "The rook cannot stop the pawn alone when the king supports it. Bring your king closer and use the rook to hold the pawn or attack it from behind."
+  },
+  "lucena": {
+    "name": "Lucena position",
+    "idea": "Your king is in front of its pawn and has to get out. First drive the other king away with a check. Then place the rook on the fourth rank, where it can later block the checks. This is called building a bridge."
+  },
+  "philidor": {
+    "name": "Philidor position",
+    "idea": "Keep the rook on your third rank (the sixth from White's side), so that the king cannot come forward. As soon as the pawn moves there, take the rook to the far end of the board and give checks from behind."
+  },
+  "queen-vs-pawn": {
+    "name": "Queen against a pawn",
+    "idea": "The pawn is one step from promotion. Give checks and pins until the king has to stand in front of its own pawn. Each time that happens, bring your king one step closer."
+  },
+  "queen-vs-bishop-pawn": {
+    "name": "Defending with the c-pawn",
+    "idea": "With a pawn on the c-file or f-file you can hold against a queen. Do not step in front of your pawn. Go to the corner instead: if the queen takes the pawn, it is stalemate."
+  }
+}

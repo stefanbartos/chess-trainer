@@ -10,6 +10,8 @@ const backup = makeBackup(
     openingReviews: [review],
     puzzleAttempts: [attempt],
     puzzleReviews: [review],
+    endgames: [{ id: 'queen', completedAt: 7 }],
+    lessons: [{ id: 'fork', completedAt: 8 }],
   },
   new Date(0),
 )
@@ -26,12 +28,16 @@ describe('parseBackup', () => {
       openingReviews: undefined,
       puzzleAttempts: undefined,
       puzzleReviews: undefined,
+      endgames: undefined,
+      lessons: undefined,
     })
     expect(parseBackup(old)).toEqual({
       ...backup,
       openingReviews: [],
       puzzleAttempts: [],
       puzzleReviews: [],
+      endgames: [],
+      lessons: [],
     })
   })
 
@@ -53,6 +59,6 @@ describe('parseBackup', () => {
   })
 
   it('recognises a backup from a newer version of the app', () => {
-    expect(parseBackup(variant({ version: 4 }))).toBe('tooNew')
+    expect(parseBackup(variant({ version: 6 }))).toBe('tooNew')
   })
 })
