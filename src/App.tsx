@@ -1,21 +1,23 @@
-import { useRef } from 'react'
+import { lazy, Suspense, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Route, Routes } from 'react-router'
 import { Header } from './components/Header'
-import { EndgamePage } from './pages/EndgamePage'
-import { Endgames } from './pages/Endgames'
-import { FreeBoard } from './pages/FreeBoard'
+import { UpdateBanner } from './components/UpdateBanner'
 import { Home } from './pages/Home'
-import { LessonPage } from './pages/LessonPage'
-import { Lessons } from './pages/Lessons'
 import { NotFound } from './pages/NotFound'
-import { OpeningDetail } from './pages/OpeningDetail'
-import { OpeningLinePage } from './pages/OpeningLinePage'
-import { OpeningReview } from './pages/OpeningReview'
-import { Openings } from './pages/Openings'
-import { Settings } from './pages/Settings'
-import { Tactics } from './pages/Tactics'
-import { TacticsReview } from './pages/TacticsReview'
+
+const EndgamePage = lazy(() => import('./pages/EndgamePage'))
+const Endgames = lazy(() => import('./pages/Endgames'))
+const FreeBoard = lazy(() => import('./pages/FreeBoard'))
+const LessonPage = lazy(() => import('./pages/LessonPage'))
+const Lessons = lazy(() => import('./pages/Lessons'))
+const OpeningDetail = lazy(() => import('./pages/OpeningDetail'))
+const OpeningLinePage = lazy(() => import('./pages/OpeningLinePage'))
+const OpeningReview = lazy(() => import('./pages/OpeningReview'))
+const Openings = lazy(() => import('./pages/Openings'))
+const Settings = lazy(() => import('./pages/Settings'))
+const Tactics = lazy(() => import('./pages/Tactics'))
+const TacticsReview = lazy(() => import('./pages/TacticsReview'))
 
 export function App() {
   const { t } = useTranslation()
@@ -35,23 +37,26 @@ export function App() {
         {t('skipToContent')}
       </a>
       <Header />
+      <UpdateBanner />
       <main ref={main} id="main" tabIndex={-1} className="mx-auto max-w-5xl px-4 py-8 outline-none">
-        <Routes>
-          <Route index element={<Home />} />
-          <Route path="lessons" element={<Lessons />} />
-          <Route path="lessons/:lesson" element={<LessonPage />} />
-          <Route path="endgames" element={<Endgames />} />
-          <Route path="endgames/:endgame" element={<EndgamePage />} />
-          <Route path="tactics" element={<Tactics />} />
-          <Route path="tactics/review" element={<TacticsReview />} />
-          <Route path="openings" element={<Openings />} />
-          <Route path="openings/review" element={<OpeningReview />} />
-          <Route path="openings/:opening" element={<OpeningDetail />} />
-          <Route path="openings/:opening/:line" element={<OpeningLinePage />} />
-          <Route path="board" element={<FreeBoard />} />
-          <Route path="settings" element={<Settings />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Suspense>
+          <Routes>
+            <Route index element={<Home />} />
+            <Route path="tactics" element={<Tactics />} />
+            <Route path="tactics/review" element={<TacticsReview />} />
+            <Route path="lessons" element={<Lessons />} />
+            <Route path="lessons/:lesson" element={<LessonPage />} />
+            <Route path="openings" element={<Openings />} />
+            <Route path="openings/review" element={<OpeningReview />} />
+            <Route path="openings/:opening" element={<OpeningDetail />} />
+            <Route path="openings/:opening/:line" element={<OpeningLinePage />} />
+            <Route path="endgames" element={<Endgames />} />
+            <Route path="endgames/:endgame" element={<EndgamePage />} />
+            <Route path="board" element={<FreeBoard />} />
+            <Route path="settings" element={<Settings />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </main>
     </>
   )

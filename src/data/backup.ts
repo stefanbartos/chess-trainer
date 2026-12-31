@@ -5,11 +5,12 @@ import {
   type SavedAttempt,
   type SavedBoard,
   type SavedCompletion,
+  type SavedDay,
   type SavedReview,
 } from './db'
 
 const APP = 'chess-trainer'
-const VERSION = 5
+const VERSION = 6
 
 export interface Progress {
   boards: SavedBoard[]
@@ -18,6 +19,7 @@ export interface Progress {
   puzzleReviews: SavedReview[]
   endgames: SavedCompletion[]
   lessons: SavedCompletion[]
+  days: SavedDay[]
 }
 
 export interface Backup extends Progress {
@@ -70,6 +72,7 @@ const tables: Record<
   puzzleReviews: { since: 3, isRow: isReview },
   endgames: { since: 4, isRow: isCompletion },
   lessons: { since: 5, isRow: isCompletion },
+  days: { since: 6, isRow: ({ id }) => /^\d{4}-\d\d-\d\d$/.test(id as string) },
 }
 const names = Object.keys(tables) as (keyof Progress)[]
 

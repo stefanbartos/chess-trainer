@@ -19,7 +19,7 @@ import { readSetting, writeSetting } from '../storage'
 const THEME_KEY = 'puzzle-theme'
 const parseTheme = (value: string | null) => themes.find((theme) => theme === value) ?? null
 
-export function Tactics() {
+export default function Tactics() {
   const { t } = useTranslation()
   const [progress, setProgress] = useState<PuzzleProgress | null>(null)
 

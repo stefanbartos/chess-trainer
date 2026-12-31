@@ -1,6 +1,6 @@
 # Chess Trainer
 
-A web app for practising chess, in Slovak and English. It runs entirely in the browser: no account and no server.
+A web app for practising chess, in Slovak and English. It runs entirely in the browser: no account and no server. After the first visit it also works offline, and it can be installed as an app.
 
 Live site: https://stefanbartos.github.io/chess-trainer/
 
@@ -21,7 +21,7 @@ pnpm dev
 | `pnpm lint` / `pnpm typecheck` / `pnpm format` | Lint, check types, format                                               |
 | `pnpm build && pnpm e2e`                       | Browser tests against the production build                              |
 
-The browser tests need Chromium once: `pnpm exec playwright install chromium`.
+The browser tests need Chromium and WebKit (Safari) once: `pnpm exec playwright install chromium webkit`.
 
 ## Translations
 

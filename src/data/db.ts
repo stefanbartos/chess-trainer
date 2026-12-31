@@ -36,6 +36,11 @@ export interface SavedCompletion {
   completedAt: number
 }
 
+/** A local date on which the user finished some training, for example "2026-01-31". */
+export interface SavedDay {
+  id: string
+}
+
 // Everything here is the user's progress and is included in backups (see backup.ts).
 export const db = new Dexie('chess-trainer') as Dexie & {
   boards: EntityTable<SavedBoard, 'id'>
@@ -44,6 +49,7 @@ export const db = new Dexie('chess-trainer') as Dexie & {
   puzzleReviews: EntityTable<SavedReview, 'id'>
   endgames: EntityTable<SavedCompletion, 'id'>
   lessons: EntityTable<SavedCompletion, 'id'>
+  days: EntityTable<SavedDay, 'id'>
 }
 
 db.version(1).stores({ boards: 'id' })
@@ -51,3 +57,4 @@ db.version(2).stores({ openingReviews: 'id' })
 db.version(3).stores({ puzzleAttempts: 'id', puzzleReviews: 'id' })
 db.version(4).stores({ endgames: 'id' })
 db.version(5).stores({ lessons: 'id' })
+db.version(6).stores({ days: 'id' })

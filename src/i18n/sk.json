@@ -9,7 +9,12 @@
   "home": {
     "title": "Zlepšujte sa v šachu, každý deň o kúsok",
     "intro": "Krátke cvičenia pre začiatočníkov a mierne pokročilých. Účet nepotrebujete.",
-    "due": "Na opakovanie: {{due}}"
+    "due": "Na opakovanie: {{due}}",
+    "streak_one": "Tréning bez prestávky: {{count}} deň",
+    "streak_few": "Tréning bez prestávky: {{count}} dni",
+    "streak_many": "Tréning bez prestávky: {{count}} dňa",
+    "streak_other": "Tréning bez prestávky: {{count}} dní",
+    "rating": "Rating v úlohách: {{rating}}"
   },
   "modes": {
     "tactics": {
@@ -236,5 +241,9 @@
     "all": "Všetky lekcie",
     "next": "Ďalšia lekcia: {{name}}",
     "toTactics": "Teraz skúste úlohy"
+  },
+  "update": {
+    "ready": "Je pripravená nová verzia.",
+    "apply": "Aktualizovať"
   }
 }

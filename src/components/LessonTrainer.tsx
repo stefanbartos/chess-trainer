@@ -3,6 +3,7 @@ import { makeUci, parseUci } from 'chessops/util'
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { replay, sanToUci } from '../chess/game'
+import { recordActivity } from '../data/activity'
 import { db } from '../data/db'
 import type { Language } from '../i18n/language'
 import { isRight } from '../lessons/check'
@@ -31,6 +32,7 @@ export function LessonTrainer({ lesson, children }: Props) {
 
   function finishStep() {
     if (!isLast) return
+    recordActivity()
     db.lessons.put({ id: lesson.id, completedAt: Date.now() }).catch(() => setSaveFailed(true))
   }
 

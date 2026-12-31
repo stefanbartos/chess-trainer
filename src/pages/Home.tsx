@@ -2,34 +2,40 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { PageTitle } from '../components/PageTitle'
+import type { HomeSummary } from '../data/homeSummary'
 import { modes } from '../modes'
-import { dueLines, useReviews } from '../openings/useReviews'
-import { dueReviews, loadPuzzleProgress } from '../puzzles/progress'
 
 export function Home() {
   const { t } = useTranslation()
-  const openings = useReviews()
-  const [duePuzzles, setDuePuzzles] = useState(0)
+  const [summary, setSummary] = useState<HomeSummary | null>(null)
 
   useEffect(() => {
     let active = true
-    void loadPuzzleProgress().then((progress) => {
-      if (active) setDuePuzzles(dueReviews(progress, new Date()).length)
-    })
+    import('../data/homeSummary')
+      .then(({ loadHomeSummary }) => loadHomeSummary(new Date()))
+      .then(
+        (loaded) => {
+          if (active) setSummary(loaded)
+        },
+        () => {}, // storage is blocked, so there is nothing to show
+      )
     return () => {
       active = false
     }
   }, [])
 
-  const due: Partial<Record<(typeof modes)[number]['id'], number>> = {
-    tactics: duePuzzles,
-    openings: openings ? dueLines(openings).length : 0,
-  }
+  const due: Partial<Record<(typeof modes)[number]['id'], number>> = summary?.due ?? {}
 
   return (
     <>
       <PageTitle>{t('home.title')}</PageTitle>
       <p className="mt-3 max-w-prose text-lg text-muted">{t('home.intro')}</p>
+      {summary && (summary.streak > 0 || summary.rating !== null) && (
+        <p className="mt-4 flex flex-wrap gap-x-6 font-semibold">
+          {summary.streak > 0 && <span>{t('home.streak', { count: summary.streak })}</span>}
+          {summary.rating !== null && <span>{t('home.rating', { rating: summary.rating })}</span>}
+        </p>
+      )}
       <ul className="mt-8 grid gap-4 sm:grid-cols-2">
         {modes.map(({ id, icon }) => (
           <li

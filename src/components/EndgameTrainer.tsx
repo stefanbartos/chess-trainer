@@ -4,6 +4,7 @@ import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } fro
 import { useTranslation } from 'react-i18next'
 import { replay } from '../chess/game'
 import { localizeSan } from '../chess/notation'
+import { recordActivity } from '../data/activity'
 import { db } from '../data/db'
 import type { Endgame } from '../endgames/endgames'
 import { type Engine, type Score, startEngine } from '../endgames/engine'
@@ -75,6 +76,7 @@ export function EndgameTrainer({ endgame, idea, children }: Props) {
 
   useEffect(() => {
     if (!succeeded) return
+    recordActivity()
     db.endgames.put({ id, completedAt: Date.now() }).catch(() => setSaveFailed(true))
   }, [succeeded, id])
 

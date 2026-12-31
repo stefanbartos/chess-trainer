@@ -7,7 +7,7 @@ import { endgameText, findEndgame } from '../endgames/library'
 import type { Language } from '../i18n/language'
 import { NotFound } from './NotFound'
 
-export function EndgamePage() {
+export default function EndgamePage() {
   const { t, i18n } = useTranslation()
   const language = i18n.language as Language
   const endgame = findEndgame(useParams().endgame)

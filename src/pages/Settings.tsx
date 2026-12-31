@@ -3,7 +3,7 @@ import { BackupSettings } from '../components/BackupSettings'
 import { PageTitle } from '../components/PageTitle'
 import { setTheme, themes, useTheme } from '../theme'
 
-export function Settings() {
+export default function Settings() {
   const { t } = useTranslation()
   const current = useTheme()
 

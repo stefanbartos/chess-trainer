@@ -16,7 +16,7 @@ const formatLine = (line: OpeningLine, language: Language) =>
     .sans.map((san, ply) => (ply % 2 ? '' : `${ply / 2 + 1}. `) + localizeSan(san, language))
     .join(' ')
 
-export function OpeningDetail() {
+export default function OpeningDetail() {
   const { t, i18n } = useTranslation()
   const language = i18n.language as Language
   const opening = findOpening(useParams().opening)

@@ -13,7 +13,7 @@ import { PageTitle } from '../components/PageTitle'
 import { db } from '../data/db'
 import type { Language } from '../i18n/language'
 
-export function FreeBoard() {
+export default function FreeBoard() {
   const { t, i18n } = useTranslation()
   const [moves, setMoves] = useState<string[] | null>(null) // null while loading
   const [orientation, setOrientation] = useState<Color>('white')

@@ -6,7 +6,7 @@ import { endgames } from '../endgames/endgames'
 import { endgameText } from '../endgames/library'
 import type { Language } from '../i18n/language'
 
-export function Endgames() {
+export default function Endgames() {
   const { t, i18n } = useTranslation()
   const completed = useCompleted('endgames')
 

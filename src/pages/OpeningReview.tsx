@@ -8,7 +8,7 @@ import type { Language } from '../i18n/language'
 import { lineText, openingText } from '../openings/library'
 import { dueLines, type Reviews, useReviews } from '../openings/useReviews'
 
-export function OpeningReview() {
+export default function OpeningReview() {
   const { t } = useTranslation()
   const reviews = useReviews()
 

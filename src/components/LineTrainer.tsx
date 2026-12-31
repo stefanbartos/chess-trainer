@@ -4,6 +4,7 @@ import { type ReactNode, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { replay } from '../chess/game'
 import { localizeSan } from '../chess/notation'
+import { recordActivity } from '../data/activity'
 import { db, type SavedReview } from '../data/db'
 import { isDue, schedule } from '../data/reviews'
 import type { Language } from '../i18n/language'
@@ -64,6 +65,7 @@ export function LineTrainer({ opening, line, review, next }: Props) {
   }
 
   function finish(finalMistakes: number) {
+    recordActivity()
     const now = new Date()
     // Extra practice before the line is due does not change the schedule.
     if (saved && !isDue(saved, now)) return
