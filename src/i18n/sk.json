@@ -1,0 +1,35 @@
+{
+  "appName": "Šachový tréner",
+  "skipToContent": "Preskočiť na obsah",
+  "language": "Jazyk",
+  "comingSoon": "Táto sekcia ešte nie je hotová.",
+  "nav": { "label": "Hlavná navigácia", "settings": "Nastavenia" },
+  "home": {
+    "title": "Zlepšujte sa v šachu, každý deň o kúsok",
+    "intro": "Krátke cvičenia pre začiatočníkov a mierne pokročilých. Účet nepotrebujete."
+  },
+  "modes": {
+    "tactics": {
+      "title": "Taktika",
+      "description": "Nájdite víťazný ťah v úlohách prispôsobených vašej úrovni."
+    },
+    "lessons": {
+      "title": "Lekcie",
+      "description": "Naučte sa pravidlá, základné maty a prvé taktické motívy."
+    },
+    "openings": {
+      "title": "Otvorenia",
+      "description": "Zapamätajte si bežné otvorenia a myšlienky, ktoré za nimi stoja."
+    },
+    "endgames": {
+      "title": "Koncovky",
+      "description": "Precvičte si kľúčové koncovky proti počítaču."
+    }
+  },
+  "settings": {
+    "title": "Nastavenia",
+    "theme": "Vzhľad",
+    "themes": { "system": "Podľa zariadenia", "light": "Svetlý", "dark": "Tmavý" }
+  },
+  "notFound": { "title": "Stránka sa nenašla", "home": "Prejsť na úvodnú stránku" }
+}
