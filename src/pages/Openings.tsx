@@ -6,7 +6,7 @@ import { lineKey, openingText } from '../openings/library'
 import { openings } from '../openings/openings'
 import { dueLines, useReviews } from '../openings/useReviews'
 
-export function Openings() {
+export default function Openings() {
   const { t, i18n } = useTranslation()
   const reviews = useReviews()
   const due = reviews ? dueLines(reviews).length : 0

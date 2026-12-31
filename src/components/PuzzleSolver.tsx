@@ -4,6 +4,7 @@ import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { replay } from '../chess/game'
 import { localizeSan } from '../chess/notation'
+import { recordActivity } from '../data/activity'
 import type { Language } from '../i18n/language'
 import type { Puzzle } from '../puzzles/puzzles'
 import { Board } from './Board'
@@ -65,7 +66,10 @@ export function PuzzleSolver({ puzzle, takeFocus, onFinish, children }: Props) {
     setWrong(false)
     setHelp('none')
     setMoves([...moves, uci])
-    if (mates || moves.length + 1 === puzzle.moves.length) onFinish(mistakes)
+    if (mates || moves.length + 1 === puzzle.moves.length) {
+      recordActivity()
+      onFinish(mistakes)
+    }
     return true
   }
 

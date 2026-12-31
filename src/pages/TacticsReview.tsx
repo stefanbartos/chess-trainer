@@ -12,7 +12,7 @@ import type { Puzzle } from '../puzzles/puzzles'
 
 type Queue = { puzzle: Puzzle; review: SavedReview }[]
 
-export function TacticsReview() {
+export default function TacticsReview() {
   const { t } = useTranslation()
   const [queue, setQueue] = useState<Queue | 'failed' | null>(null)
   const [tries, setTries] = useState(0)

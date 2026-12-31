@@ -7,7 +7,7 @@ import { findOpening, lineKey, lineText, openingText } from '../openings/library
 import { useReviews } from '../openings/useReviews'
 import { NotFound } from './NotFound'
 
-export function OpeningLinePage() {
+export default function OpeningLinePage() {
   const { i18n } = useTranslation()
   const language = i18n.language as Language
   const params = useParams()

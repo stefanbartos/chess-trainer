@@ -9,7 +9,10 @@
   "home": {
     "title": "Get better at chess, a little every day",
     "intro": "Short exercises for beginners and improving players. No account needed.",
-    "due": "To review: {{due}}"
+    "due": "To review: {{due}}",
+    "streak_one": "Training streak: {{count}} day",
+    "streak_other": "Training streak: {{count}} days",
+    "rating": "Puzzle rating: {{rating}}"
   },
   "modes": {
     "tactics": {
@@ -230,5 +233,9 @@
     "all": "All lessons",
     "next": "Next lesson: {{name}}",
     "toTactics": "Now try some puzzles"
+  },
+  "update": {
+    "ready": "A new version is ready.",
+    "apply": "Update"
   }
 }

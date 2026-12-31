@@ -6,7 +6,7 @@ import type { Language } from '../i18n/language'
 import { lessons } from '../lessons/lessons'
 import { lessonText } from '../lessons/library'
 
-export function Lessons() {
+export default function Lessons() {
   const { t, i18n } = useTranslation()
   const completed = useCompleted('lessons')
 

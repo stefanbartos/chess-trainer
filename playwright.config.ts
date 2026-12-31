@@ -10,10 +10,10 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
   timeout: 15_000,
-  use: { baseURL: url, actionTimeout: 5_000, trace: 'on-first-retry' },
+  use: { baseURL: url, actionTimeout: 5_000, trace: 'on-first-retry', serviceWorkers: 'block' },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
-    { name: 'phone', use: { ...devices['Pixel 7'], viewport: { width: 360, height: 740 } } },
+    { name: 'phone', use: { ...devices['iPhone 15'], viewport: { width: 360, height: 740 } } },
   ],
   webServer: {
     command: 'pnpm preview --port 4173 --strictPort',

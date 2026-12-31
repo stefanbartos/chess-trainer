@@ -6,10 +6,6 @@ import { modes } from '../modes'
 
 export function Header() {
   const { t, i18n } = useTranslation()
-  const links = [
-    ...modes.map(({ id }) => ({ to: `/${id}`, text: t(`modes.${id}.title`) })),
-    { to: '/settings', text: t('nav.settings') },
-  ]
 
   return (
     <header className="border-b border-line bg-surface">
@@ -19,32 +15,54 @@ export function Header() {
         </Link>
         <nav aria-label={t('nav.label')} className="order-last w-full md:order-none md:w-auto">
           <ul className="flex flex-wrap gap-x-4 md:gap-x-5">
-            {links.map(({ to, text }) => (
-              <li key={to}>
+            {modes.map(({ id }) => (
+              <li key={id}>
                 <NavLink
-                  to={to}
+                  to={`/${id}`}
                   className="block border-b-2 border-transparent py-3 text-sm hover:text-accent aria-[current=page]:border-accent aria-[current=page]:font-semibold md:text-base"
                 >
-                  {text}
+                  {t(`modes.${id}.title`)}
                 </NavLink>
               </li>
             ))}
           </ul>
         </nav>
-        <select
-          aria-label={t('language')}
-          value={i18n.language}
-          onChange={(event) => {
-            if (isLanguage(event.target.value)) setLanguage(event.target.value)
-          }}
-          className="rounded-md border border-muted bg-surface px-2 py-1.5"
-        >
-          {Object.entries(languages).map(([code, name]) => (
-            <option key={code} value={code} lang={code}>
-              {name}
-            </option>
-          ))}
-        </select>
+        <div className="flex items-center gap-2">
+          <select
+            aria-label={t('language')}
+            value={i18n.language}
+            onChange={(event) => {
+              if (isLanguage(event.target.value)) setLanguage(event.target.value)
+            }}
+            className="rounded-md border border-muted bg-surface px-2 py-1.5"
+          >
+            {Object.entries(languages).map(([code, name]) => (
+              <option key={code} value={code} lang={code}>
+                {name}
+              </option>
+            ))}
+          </select>
+          <NavLink
+            to="/settings"
+            aria-label={t('nav.settings')}
+            title={t('nav.settings')}
+            className="-mr-2 rounded-md border-b-2 border-transparent p-2 hover:text-accent aria-[current=page]:border-accent"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="size-6"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            >
+              <path d="M4 7h9m4 0h3M4 17h3m4 0h9" />
+              <circle cx="15" cy="7" r="2" />
+              <circle cx="9" cy="17" r="2" />
+            </svg>
+          </NavLink>
+        </div>
       </div>
     </header>
   )

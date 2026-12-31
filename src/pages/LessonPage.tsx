@@ -7,7 +7,7 @@ import { lessons } from '../lessons/lessons'
 import { findLesson, lessonText } from '../lessons/library'
 import { NotFound } from './NotFound'
 
-export function LessonPage() {
+export default function LessonPage() {
   const { t, i18n } = useTranslation()
   const language = i18n.language as Language
   const lesson = findLesson(useParams().lesson)

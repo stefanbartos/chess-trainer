@@ -41,6 +41,14 @@ test('plays by pressing squares, undoes and remembers the position', async ({ pa
   await expect(status(page)).toHaveText('e4 – Black to move')
 })
 
+test('labels the squares inside the board', async ({ page }) => {
+  await page.goto('./#/board')
+  const board = (await page.locator('cg-board').boundingBox())!
+  const label = (await page.locator('coords.files coord').last().boundingBox())!
+  expect(label.x + label.width).toBeCloseTo(board.x + board.width, 0)
+  expect(label.y + label.height).toBeCloseTo(board.y + board.height, 0)
+})
+
 test('drags a piece with the mouse', async ({ page, isMobile }) => {
   test.skip(isMobile, 'mouse only')
   await page.goto('./#/board')
