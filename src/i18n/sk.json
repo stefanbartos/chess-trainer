@@ -3,7 +3,10 @@
   "skipToContent": "Preskočiť na obsah",
   "language": "Jazyk",
   "comingSoon": "Táto sekcia ešte nie je hotová.",
-  "nav": { "label": "Hlavná navigácia", "settings": "Nastavenia" },
+  "nav": {
+    "label": "Hlavná navigácia",
+    "settings": "Nastavenia"
+  },
   "home": {
     "title": "Zlepšujte sa v šachu, každý deň o kúsok",
     "intro": "Krátke cvičenia pre začiatočníkov a mierne pokročilých. Účet nepotrebujete."
@@ -29,7 +32,65 @@
   "settings": {
     "title": "Nastavenia",
     "theme": "Vzhľad",
-    "themes": { "system": "Podľa zariadenia", "light": "Svetlý", "dark": "Tmavý" }
+    "themes": {
+      "system": "Podľa zariadenia",
+      "light": "Svetlý",
+      "dark": "Tmavý"
+    }
   },
-  "notFound": { "title": "Stránka sa nenašla", "home": "Prejsť na úvodnú stránku" }
+  "notFound": {
+    "title": "Stránka sa nenašla",
+    "home": "Prejsť na úvodnú stránku"
+  },
+  "board": {
+    "title": "Voľná šachovnica",
+    "description": "Hrajte za obe strany a skúšajte nápady. Pozícia sa ukladá v tomto prehliadači.",
+    "white": "Biely",
+    "black": "Čierny",
+    "promote": "Premeniť pešiaka na",
+    "undo": "Vrátiť ťah",
+    "reset": "Začať odznova",
+    "flip": "Otočiť šachovnicu",
+    "moves": "Ťahy",
+    "saveFailed": "Prehliadač nedovoľuje ukladať postup. Môžete hrať ďalej, ale pozícia sa stratí."
+  },
+  "pieces": {
+    "king": "Kráľ",
+    "queen": "Dáma",
+    "rook": "Veža",
+    "bishop": "Strelec",
+    "knight": "Jazdec",
+    "pawn": "Pešiak"
+  },
+  "status": {
+    "whiteToMove": "Na ťahu je biely",
+    "blackToMove": "Na ťahu je čierny",
+    "whiteInCheck": "Biely je v šachu",
+    "blackInCheck": "Čierny je v šachu",
+    "whiteWins": "Mat, vyhral biely",
+    "blackWins": "Mat, vyhral čierny",
+    "stalemate": "Remíza, pat",
+    "insufficientMaterial": "Remíza, ani jedna strana nemôže dať mat"
+  },
+  "moveInput": {
+    "label": "Napíšte ťah",
+    "play": "Zahrať",
+    "hint": "Napríklad e4, Jf3, O-O alebo e8=D",
+    "invalid": "Tento ťah tu nie je možný."
+  },
+  "backup": {
+    "title": "Záloha postupu",
+    "description": "Postup je uložený iba v tomto prehliadači. Exportujte ho, ak chcete mať kópiu alebo ho preniesť na iné zariadenie.",
+    "export": "Exportovať postup",
+    "import": "Importovať zálohu",
+    "imported": "Váš postup bol obnovený.",
+    "invalid": "Tento súbor nie je záloha Šachového trénera alebo je poškodený.",
+    "tooNew": "Táto záloha pochádza z novšej verzie aplikácie. Obnovte stránku a skúste to znova.",
+    "exportFailed": "Postup sa nepodarilo načítať, preto sa nič neexportovalo.",
+    "importFailed": "Zálohu sa nepodarilo uložiť. Váš postup sa nezmenil.",
+    "confirmTitle": "Nahradiť váš postup?",
+    "confirmText": "Všetko uložené v tomto prehliadači sa nahradí zálohou z {{date}}.",
+    "cancel": "Zrušiť",
+    "replace": "Nahradiť"
+  }
 }

@@ -16,7 +16,16 @@ test.describe('Slovak browser', () => {
   })
 
   test('no page is wider than the screen', async ({ page }) => {
-    for (const path of ['', 'tactics', 'lessons', 'openings', 'endgames', 'settings', 'nope']) {
+    for (const path of [
+      '',
+      'tactics',
+      'lessons',
+      'openings',
+      'endgames',
+      'board',
+      'settings',
+      'nope',
+    ]) {
       await page.goto(`./#/${path}`)
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
       const overflow = await page.evaluate(

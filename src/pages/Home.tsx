@@ -30,6 +30,9 @@ export function Home() {
           </li>
         ))}
       </ul>
+      <Link to="/board" className="mt-6 inline-block text-accent underline">
+        {t('board.title')}
+      </Link>
     </>
   )
 }
