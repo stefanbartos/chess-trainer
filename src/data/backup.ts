@@ -1,15 +1,16 @@
 import type { Table } from 'dexie'
 import { replay } from '../chess/game'
-import { db, type SavedAttempt, type SavedBoard, type SavedReview } from './db'
+import { db, type SavedAttempt, type SavedBoard, type SavedEndgame, type SavedReview } from './db'
 
 const APP = 'chess-trainer'
-const VERSION = 3
+const VERSION = 4
 
 export interface Progress {
   boards: SavedBoard[]
   openingReviews: SavedReview[]
   puzzleAttempts: SavedAttempt[]
   puzzleReviews: SavedReview[]
+  endgames: SavedEndgame[]
 }
 
 export interface Backup extends Progress {
@@ -58,6 +59,7 @@ const tables: Record<
   openingReviews: { since: 2, isRow: isReview },
   puzzleAttempts: { since: 3, isRow: isAttempt },
   puzzleReviews: { since: 3, isRow: isReview },
+  endgames: { since: 4, isRow: (row) => isTime(row.completedAt) },
 }
 const names = Object.keys(tables) as (keyof Progress)[]
 

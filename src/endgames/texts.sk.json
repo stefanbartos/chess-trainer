@@ -1,0 +1,62 @@
+{
+  "two-rooks": {
+    "name": "Dve veže",
+    "idea": "Veže sa striedajú. Jedna stráži rad, aby ho kráľ nemohol prekročiť, druhá dáva šach na ďalšom. Ak kráľ napadne vežu, presuňte ju na opačný koniec toho istého radu."
+  },
+  "queen": {
+    "name": "Dáma a kráľ",
+    "idea": "Dámou zmenšujte priestor súperovho kráľa, kým sa nedostane na okraj. Potom priveďte svojho kráľa a dajte mat. Pozor na pat: kým nedávate šach, kráľ musí mať vždy nejaký ťah."
+  },
+  "rook": {
+    "name": "Veža a kráľ",
+    "idea": "Veža odreže kráľa a váš kráľ ho pomáha zatlačiť na okraj. Keď stoja králi proti sebe, šach vežou zaženie súperovho kráľa dozadu. Ak potrebujete, aby bol na ťahu súper, urobte vežou vyčkávací ťah."
+  },
+  "two-bishops": {
+    "name": "Dvaja strelci",
+    "idea": "Strelci vedľa seba ovládajú dve susedné diagonály, cez ktoré kráľ neprejde. Spolu so svojím kráľom ho zatlačte na okraj a potom do rohu. Chce to trpezlivosť."
+  },
+  "square": {
+    "name": "Pravidlo štvorca",
+    "idea": "Predstavte si štvorec od pešiaka po pole premeny. Ak doň súperov kráľ nestihne vstúpiť, pešiak prejde sám. Zvážte, či vôbec potrebujete kráľa, a nestrácajte čas."
+  },
+  "key-squares": {
+    "name": "Kráľ pred pešiakom",
+    "idea": "Najprv ide kráľ, pešiak až za ním. Keď váš kráľ dosiahne šiesty rad pred pešiakom, pešiak sa premení. Snažte sa, aby králi stáli proti sebe a na ťahu bol súper."
+  },
+  "opposition": {
+    "name": "Obrana pomocou opozície",
+    "idea": "Máte o pešiaka menej, ale môžete remizovať. Postavte sa proti súperovmu kráľovi tak, aby medzi vami bolo jedno pole, a on musí uhnúť. Keď musíte ustúpiť, choďte rovno dozadu, pred pešiaka."
+  },
+  "rook-pawn": {
+    "name": "Krajný pešiak",
+    "idea": "Pešiaka na stĺpci a alebo h je najťažšie premeniť. Dostaňte kráľa do rohu pred pešiakom alebo zatvorte súperovho kráľa na okraji a je to remíza."
+  },
+  "outside-pawn": {
+    "name": "Vzdialený voľný pešiak",
+    "idea": "Pešiak na stĺpci a odláka súperovho kráľa. Kým ho naháňa, váš kráľ vezme pešiaka na druhej strane a dovedie vášho posledného pešiaka k premene."
+  },
+  "wrong-bishop": {
+    "name": "Nesprávny strelec",
+    "idea": "Strelec neovláda rohové pole, na ktorom by sa pešiak premenil. Dostaňte kráľa do tohto rohu a zostaňte tam. Nikto ho odtiaľ nevyženie a partia sa skončí patom."
+  },
+  "rook-vs-pawn": {
+    "name": "Veža proti pešiakovi",
+    "idea": "Veža sama nezastaví pešiaka, ktorého podporuje kráľ. Priveďte svojho kráľa bližšie a vežou pešiaka držte alebo ho napádajte zozadu."
+  },
+  "lucena": {
+    "name": "Lucenova pozícia",
+    "idea": "Váš kráľ stojí pred svojím pešiakom a musí sa dostať von. Najprv šachom odožeňte súperovho kráľa. Potom postavte vežu na štvrtý rad, kde neskôr zakryje šachy. Hovorí sa tomu stavba mosta."
+  },
+  "philidor": {
+    "name": "Philidorova pozícia",
+    "idea": "Držte vežu na svojom treťom rade (šiestom z pohľadu bieleho), aby kráľ nemohol postúpiť. Len čo tam postúpi pešiak, presuňte vežu na opačný koniec šachovnice a dávajte šachy zozadu."
+  },
+  "queen-vs-pawn": {
+    "name": "Dáma proti pešiakovi",
+    "idea": "Pešiakovi chýba k premene jeden krok. Dávajte šachy a väzby, kým sa kráľ nemusí postaviť pred vlastného pešiaka. Vždy, keď sa to stane, priblížte svojho kráľa o jedno pole."
+  },
+  "queen-vs-bishop-pawn": {
+    "name": "Obrana s pešiakom na stĺpci c",
+    "idea": "S pešiakom na stĺpci c alebo f sa proti dáme ubránite. Nestavajte sa pred svojho pešiaka. Choďte radšej do rohu: ak dáma vezme pešiaka, je to pat."
+  }
+}

@@ -181,5 +181,38 @@
     "smotheredMate": "Smothered mate",
     "sacrifice": "Sacrifice",
     "promotion": "Promotion"
+  },
+  "endgames": {
+    "intro": "Play key positions against the computer until you can win or hold them every time.",
+    "groups": {
+      "mates": "Basic mates",
+      "pawns": "Pawn endgames",
+      "pieces": "Rooks, queens and bishops"
+    },
+    "goal": {
+      "mate": "Give checkmate.",
+      "promote": "Promote a pawn safely.",
+      "winPawn": "Win the last pawn.",
+      "draw": "Hold the draw."
+    },
+    "completed": "Completed",
+    "all": "All endgames",
+    "next": "Next: {{name}}",
+    "thinking": "The computer is thinking",
+    "engineFailed": "The computer opponent could not be started. Check your connection.",
+    "result": {
+      "success": {
+        "mate": "Checkmate, well done!",
+        "promoted": "Well done, the pawn promoted!",
+        "pawnWon": "Well done, the pawn is gone and the rest is a basic mate!",
+        "drawn": "Well done, it is a draw!",
+        "held": "Well done, you held the draw!"
+      },
+      "failure": {
+        "gotMated": "The computer gave checkmate. Try again.",
+        "losing": "This position is now lost. Take the move back or start over.",
+        "drawn": "It is a draw, but you could have won. Take the move back or start over."
+      }
+    }
   }
 }

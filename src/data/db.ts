@@ -30,14 +30,21 @@ export interface SavedReview {
   state: 0 | 1 | 2 | 3
 }
 
+export interface SavedEndgame {
+  id: string
+  completedAt: number
+}
+
 // Everything here is the user's progress and is included in backups (see backup.ts).
 export const db = new Dexie('chess-trainer') as Dexie & {
   boards: EntityTable<SavedBoard, 'id'>
   openingReviews: EntityTable<SavedReview, 'id'>
   puzzleAttempts: EntityTable<SavedAttempt, 'id'>
   puzzleReviews: EntityTable<SavedReview, 'id'>
+  endgames: EntityTable<SavedEndgame, 'id'>
 }
 
 db.version(1).stores({ boards: 'id' })
 db.version(2).stores({ openingReviews: 'id' })
 db.version(3).stores({ puzzleAttempts: 'id', puzzleReviews: 'id' })
+db.version(4).stores({ endgames: 'id' })

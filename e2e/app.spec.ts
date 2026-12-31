@@ -24,6 +24,7 @@ test.describe('Slovak browser', () => {
       'openings/italian',
       'openings/italian/quiet',
       'endgames',
+      'endgames/lucena',
       'board',
       'settings',
       'nope',

@@ -187,5 +187,38 @@
     "smotheredMate": "Dusený mat",
     "sacrifice": "Obeť",
     "promotion": "Premena pešiaka"
+  },
+  "endgames": {
+    "intro": "Hrajte kľúčové pozície proti počítaču, kým ich nedokážete zakaždým vyhrať alebo udržať.",
+    "groups": {
+      "mates": "Základné maty",
+      "pawns": "Pešiakové koncovky",
+      "pieces": "Veže, dámy a strelci"
+    },
+    "goal": {
+      "mate": "Dajte mat.",
+      "promote": "Bezpečne premeňte pešiaka.",
+      "winPawn": "Získajte posledného pešiaka.",
+      "draw": "Udržte remízu."
+    },
+    "completed": "Zvládnuté",
+    "all": "Všetky koncovky",
+    "next": "Ďalej: {{name}}",
+    "thinking": "Počítač premýšľa",
+    "engineFailed": "Počítačového súpera sa nepodarilo spustiť. Skontrolujte pripojenie.",
+    "result": {
+      "success": {
+        "mate": "Mat, výborne!",
+        "promoted": "Výborne, pešiak sa premenil!",
+        "pawnWon": "Výborne, pešiak je preč a zvyšok je základný mat!",
+        "drawn": "Výborne, je to remíza!",
+        "held": "Výborne, udržali ste remízu!"
+      },
+      "failure": {
+        "gotMated": "Počítač dal mat. Skúste to znova.",
+        "losing": "Táto pozícia je už prehraná. Vráťte ťah alebo začnite odznova.",
+        "drawn": "Je to remíza, ale dalo sa vyhrať. Vráťte ťah alebo začnite odznova."
+      }
+    }
   }
 }
