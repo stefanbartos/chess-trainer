@@ -4,6 +4,7 @@ import { Route, Routes } from 'react-router'
 import { Header } from './components/Header'
 import { modes } from './modes'
 import { ComingSoon } from './pages/ComingSoon'
+import { FreeBoard } from './pages/FreeBoard'
 import { Home } from './pages/Home'
 import { NotFound } from './pages/NotFound'
 import { Settings } from './pages/Settings'
@@ -32,6 +33,7 @@ export function App() {
           {modes.map(({ id }) => (
             <Route key={id} path={id} element={<ComingSoon mode={id} />} />
           ))}
+          <Route path="board" element={<FreeBoard />} />
           <Route path="settings" element={<Settings />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

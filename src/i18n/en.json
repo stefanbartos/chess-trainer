@@ -3,7 +3,10 @@
   "skipToContent": "Skip to content",
   "language": "Language",
   "comingSoon": "This section is not ready yet.",
-  "nav": { "label": "Main", "settings": "Settings" },
+  "nav": {
+    "label": "Main",
+    "settings": "Settings"
+  },
   "home": {
     "title": "Get better at chess, a little every day",
     "intro": "Short exercises for beginners and improving players. No account needed."
@@ -29,7 +32,65 @@
   "settings": {
     "title": "Settings",
     "theme": "Theme",
-    "themes": { "system": "Same as device", "light": "Light", "dark": "Dark" }
+    "themes": {
+      "system": "Same as device",
+      "light": "Light",
+      "dark": "Dark"
+    }
   },
-  "notFound": { "title": "Page not found", "home": "Go to the home page" }
+  "notFound": {
+    "title": "Page not found",
+    "home": "Go to the home page"
+  },
+  "board": {
+    "title": "Free board",
+    "description": "Play both sides and try out ideas. The position is saved in this browser.",
+    "white": "White",
+    "black": "Black",
+    "promote": "Promote the pawn to",
+    "undo": "Undo",
+    "reset": "Start over",
+    "flip": "Flip board",
+    "moves": "Moves",
+    "saveFailed": "Your browser is not letting the app save progress. You can keep playing, but the position will be lost."
+  },
+  "pieces": {
+    "king": "King",
+    "queen": "Queen",
+    "rook": "Rook",
+    "bishop": "Bishop",
+    "knight": "Knight",
+    "pawn": "Pawn"
+  },
+  "status": {
+    "whiteToMove": "White to move",
+    "blackToMove": "Black to move",
+    "whiteInCheck": "White is in check",
+    "blackInCheck": "Black is in check",
+    "whiteWins": "Checkmate, White wins",
+    "blackWins": "Checkmate, Black wins",
+    "stalemate": "Draw by stalemate",
+    "insufficientMaterial": "Draw, neither side can checkmate"
+  },
+  "moveInput": {
+    "label": "Type a move",
+    "play": "Play",
+    "hint": "For example e4, Nf3, O-O or e8=Q",
+    "invalid": "This move is not possible here."
+  },
+  "backup": {
+    "title": "Progress backup",
+    "description": "Progress is stored only in this browser. Export it to keep a copy or move it to another device.",
+    "export": "Export progress",
+    "import": "Import a backup",
+    "imported": "Your progress was restored.",
+    "invalid": "This file is not a Chess Trainer backup, or it is damaged.",
+    "tooNew": "This backup comes from a newer version of the app. Reload the page and try again.",
+    "exportFailed": "The progress could not be read, so nothing was exported.",
+    "importFailed": "The backup could not be saved. Your progress has not changed.",
+    "confirmTitle": "Replace your progress?",
+    "confirmText": "Everything saved in this browser will be replaced by the backup from {{date}}.",
+    "cancel": "Cancel",
+    "replace": "Replace"
+  }
 }

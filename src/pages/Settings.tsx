@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { BackupSettings } from '../components/BackupSettings'
 import { PageTitle } from '../components/PageTitle'
 import { setTheme, themes, useTheme } from '../theme'
 
@@ -24,6 +25,7 @@ export function Settings() {
           </label>
         ))}
       </fieldset>
+      <BackupSettings />
     </>
   )
 }
