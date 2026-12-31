@@ -1,12 +1,15 @@
+import type { Table } from 'dexie'
 import { replay } from '../chess/game'
-import { db, type SavedBoard, type SavedReview } from './db'
+import { db, type SavedAttempt, type SavedBoard, type SavedReview } from './db'
 
 const APP = 'chess-trainer'
-const VERSION = 2 // 2 added openingReviews
+const VERSION = 3
 
 export interface Progress {
   boards: SavedBoard[]
   openingReviews: SavedReview[]
+  puzzleAttempts: SavedAttempt[]
+  puzzleReviews: SavedReview[]
 }
 
 export interface Backup extends Progress {
@@ -15,50 +18,55 @@ export interface Backup extends Progress {
   exportedAt: string
 }
 
+const isObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null
+const isCount = (value: unknown) => Number.isInteger(value) && (value as number) >= 0
+const isTime = (value: unknown) => isCount(value) && (value as number) <= 8.64e15 // latest valid Date
+
+const isBoard = (row: Record<string, unknown>) =>
+  row.id === 'free' &&
+  Array.isArray(row.moves) &&
+  row.moves.every((move) => typeof move === 'string') &&
+  replay(row.moves) !== null
+
+const isReview = (row: Record<string, unknown>) =>
+  isTime(row.due) &&
+  isTime(row.lastReview) &&
+  Number.isFinite(row.stability) &&
+  (row.stability as number) > 0 &&
+  Number.isFinite(row.difficulty) &&
+  (row.difficulty as number) >= 1 &&
+  (row.difficulty as number) <= 10 &&
+  isCount(row.scheduledDays) &&
+  isCount(row.reps) &&
+  isCount(row.lapses) &&
+  isCount(row.state) &&
+  (row.state as number) <= 3
+
+const isAttempt = (row: Record<string, unknown>) =>
+  isCount(row.puzzleRating) && typeof row.solved === 'boolean' && isTime(row.at)
+
+/**
+ * Every table in the database, the backup version that added it, and a check for its rows.
+ * Ids of unknown lines or puzzles are fine, because other versions of the app may have them.
+ */
+const tables: Record<
+  keyof Progress,
+  { since: number; isRow: (row: Record<string, unknown>) => boolean }
+> = {
+  boards: { since: 1, isRow: isBoard },
+  openingReviews: { since: 2, isRow: isReview },
+  puzzleAttempts: { since: 3, isRow: isAttempt },
+  puzzleReviews: { since: 3, isRow: isReview },
+}
+const names = Object.keys(tables) as (keyof Progress)[]
+
 export const makeBackup = (progress: Progress, now: Date): Backup => ({
   app: APP,
   version: VERSION,
   exportedAt: now.toISOString(),
   ...progress,
 })
-
-const isObject = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null
-
-const isSavedBoard = (value: unknown): value is SavedBoard =>
-  isObject(value) &&
-  value.id === 'free' &&
-  Array.isArray(value.moves) &&
-  value.moves.every((move) => typeof move === 'string') &&
-  replay(value.moves) !== null
-
-const isCount = (value: unknown) => Number.isInteger(value) && (value as number) >= 0
-const isTime = (value: unknown) => isCount(value) && (value as number) <= 8.64e15 // latest valid Date
-
-// Lines this version does not know are kept, because newer versions may have more or fewer.
-const isSavedReview = (value: unknown): value is SavedReview =>
-  isObject(value) &&
-  typeof value.id === 'string' &&
-  isTime(value.due) &&
-  isTime(value.lastReview) &&
-  Number.isFinite(value.stability) &&
-  (value.stability as number) > 0 &&
-  Number.isFinite(value.difficulty) &&
-  (value.difficulty as number) >= 1 &&
-  (value.difficulty as number) <= 10 &&
-  isCount(value.scheduledDays) &&
-  isCount(value.reps) &&
-  isCount(value.lapses) &&
-  isCount(value.state) &&
-  (value.state as number) <= 3
-
-const isTable = <T extends { id: string }>(
-  value: unknown,
-  isRow: (row: unknown) => row is T,
-): value is T[] =>
-  Array.isArray(value) &&
-  value.every(isRow) &&
-  new Set(value.map((row) => row.id)).size === value.length
 
 /** Reads a backup file. Returns why it can't be used if something is wrong. */
 export function parseBackup(text: string): Backup | 'invalid' | 'tooNew' {
@@ -72,24 +80,38 @@ export function parseBackup(text: string): Backup | 'invalid' | 'tooNew' {
   const version = data.version as number
   if (version > VERSION) return 'tooNew'
 
-  const { exportedAt, boards } = data
-  const openingReviews = version < 2 ? [] : data.openingReviews
+  const { exportedAt } = data
   if (typeof exportedAt !== 'string' || Number.isNaN(Date.parse(exportedAt))) return 'invalid'
-  if (!isTable(boards, isSavedBoard) || !isTable(openingReviews, isSavedReview)) return 'invalid'
-  return { app: APP, version: VERSION, exportedAt, boards, openingReviews }
+
+  const progress: Record<string, unknown> = {}
+  for (const name of names) {
+    const { since, isRow } = tables[name]
+    const rows = version < since ? [] : data[name]
+    if (!Array.isArray(rows)) return 'invalid'
+    if (!rows.every((row) => isObject(row) && typeof row.id === 'string' && isRow(row))) {
+      return 'invalid'
+    }
+    if (new Set(rows.map((row) => row.id)).size !== rows.length) return 'invalid'
+    progress[name] = rows
+  }
+  return { app: APP, version: VERSION, exportedAt, ...(progress as unknown as Progress) }
 }
 
+const stores = () => names.map((name): Table => db.table(name))
+
 export const readProgress = (): Promise<Progress> =>
-  db.transaction('r', db.boards, db.openingReviews, async () => ({
-    boards: await db.boards.toArray(),
-    openingReviews: await db.openingReviews.toArray(),
-  }))
+  db.transaction('r', stores(), async () => {
+    const rows = await Promise.all(
+      names.map(async (name) => [name, await db.table(name).toArray()]),
+    )
+    return Object.fromEntries(rows) as Progress
+  })
 
 /** Replaces everything, or changes nothing if it fails. */
-export const replaceProgress = ({ boards, openingReviews }: Progress): Promise<void> =>
-  db.transaction('rw', db.boards, db.openingReviews, async () => {
-    await db.boards.clear()
-    await db.openingReviews.clear()
-    await db.boards.bulkAdd(boards)
-    await db.openingReviews.bulkAdd(openingReviews)
+export const replaceProgress = (progress: Progress): Promise<void> =>
+  db.transaction('rw', stores(), async () => {
+    for (const name of names) {
+      await db.table(name).clear()
+      await db.table(name).bulkAdd(progress[name])
+    }
   })

@@ -9,7 +9,8 @@
   },
   "home": {
     "title": "Get better at chess, a little every day",
-    "intro": "Short exercises for beginners and improving players. No account needed."
+    "intro": "Short exercises for beginners and improving players. No account needed.",
+    "due": "To review: {{due}}"
   },
   "modes": {
     "tactics": {
@@ -130,5 +131,55 @@
     "nextReview": "Next review: {{date}}",
     "again": "Practise again",
     "saveFailed": "Your browser is not letting the app save progress, so this review was not recorded."
+  },
+  "tactics": {
+    "rating": "Your puzzle rating:",
+    "theme": "Theme",
+    "allThemes": "All themes",
+    "next": "Next puzzle",
+    "newRating": "Your rating: {{rating}} ({{change}}).",
+    "willReturn": "This puzzle will come back for review.",
+    "noneLeft": "You have tried every puzzle here. Pick another theme.",
+    "loadFailed": "The puzzles could not be loaded. Check your connection.",
+    "retry": "Try again",
+    "reviewDue_one": "{{count}} puzzle to review",
+    "reviewDue_other": "{{count}} puzzles to review",
+    "reviewTitle": "Puzzle review",
+    "position": "Puzzle {{index}} of {{total}}",
+    "nothingDue": "Nothing to review today.",
+    "newPuzzles": "New puzzles",
+    "learned": "You know this one now, so it will not come back."
+  },
+  "puzzle": {
+    "find": {
+      "white": "Find the best move for White",
+      "black": "Find the best move for Black"
+    },
+    "keepGoing": "Good, keep going",
+    "wrong": "Not the best move. Try again.",
+    "solved": "Solved!",
+    "solvedWithHelp": "Solved with help",
+    "showPiece": "Show the piece",
+    "showMove": "Show the move",
+    "hintNote": "A hint counts as a mistake.",
+    "themes": "Themes: {{themes}}",
+    "difficulty": "Difficulty: {{rating}}",
+    "lichess": "Open on Lichess"
+  },
+  "themes": {
+    "mateIn1": "Mate in 1",
+    "mateIn2": "Mate in 2",
+    "mateIn3": "Mate in 3",
+    "fork": "Fork",
+    "pin": "Pin",
+    "skewer": "Skewer",
+    "discoveredAttack": "Discovered attack",
+    "hangingPiece": "Hanging piece",
+    "trappedPiece": "Trapped piece",
+    "deflection": "Deflection",
+    "backRankMate": "Back-rank mate",
+    "smotheredMate": "Smothered mate",
+    "sacrifice": "Sacrifice",
+    "promotion": "Promotion"
   }
 }

@@ -1,4 +1,5 @@
 import { Chess } from 'chessops/chess'
+import { parseFen } from 'chessops/fen'
 import { makeSanAndPlay } from 'chessops/san'
 import type { Move } from 'chessops/types'
 import { parseUci } from 'chessops/util'
@@ -10,9 +11,10 @@ export interface Game {
   lastMove?: Move
 }
 
-/** Plays UCI moves from the starting position. Returns null if any of them is illegal. */
-export function replay(moves: readonly string[]): Game | null {
-  const game: Game = { position: Chess.default(), sans: [] }
+/** Plays UCI moves, by default from the starting position. Returns null if any is illegal. */
+export function replay(moves: readonly string[], fen?: string): Game | null {
+  const position = fen ? Chess.fromSetup(parseFen(fen).unwrap()).unwrap() : Chess.default()
+  const game: Game = { position, sans: [] }
   for (const uci of moves) {
     const move = parseUci(uci)
     if (!move || !game.position.isLegal(move)) return null

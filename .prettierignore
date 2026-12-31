@@ -3,3 +3,4 @@ pnpm-lock.yaml
 LICENSE
 playwright-report
 test-results
+public/puzzles

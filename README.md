@@ -4,7 +4,7 @@ A web app for practising chess, in Slovak and English. It runs entirely in the b
 
 Live site: https://stefanbartos.github.io/chess-trainer/
 
-Openings are ready: ten of them, with spaced repetition. Tactics, lessons and endgames are planned. The app also has a free board, progress backup, both languages and light and dark themes.
+Tactics puzzles and openings are ready, both with spaced repetition. Lessons and endgames are planned. The app also has a free board, progress backup, both languages and light and dark themes.
 
 ## Development
 
@@ -28,6 +28,10 @@ The browser tests need Chromium once: `pnpm exec playwright install chromium`.
 Texts are in `src/i18n/en.json` and `src/i18n/sk.json`. Texts that depend on a number need the forms `_one` and `_other` in English, and `_one`, `_few`, `_many` and `_other` in Slovak.
 
 Opening moves are in `src/openings/openings.ts`, with names and explanations in `texts.en.json` and `texts.sk.json` next to it.
+
+## Puzzles
+
+`public/puzzles` holds 10,200 puzzles picked from the [Lichess puzzle database](https://database.lichess.org/#puzzles) (CC0) by `scripts/build-puzzles.mjs`. The script explains how to run it again.
 
 ## Deployment
 
