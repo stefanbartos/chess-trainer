@@ -3,16 +3,23 @@ import { expect, test } from '@playwright/test'
 test.describe('Slovak browser', () => {
   test.use({ locale: 'sk-SK' })
 
-  test('starts in Slovak and remembers a switch to English', async ({ page }) => {
+  test('follows the system language until another one is chosen', async ({ page }) => {
     await page.goto('./')
     await expect(page.locator('html')).toHaveAttribute('lang', 'sk')
     await expect(page.getByRole('link', { name: 'Koncovky' }).first()).toBeVisible()
+
+    await expect(page.getByLabel('Jazyk')).toHaveValue('system')
 
     await page.getByLabel('Jazyk').selectOption('en')
     await expect(page).toHaveTitle(/Chess Trainer/)
     await page.reload()
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
     await expect(page.getByRole('link', { name: 'Endgames' }).first()).toBeVisible()
+
+    await page.getByLabel('Language').selectOption('system')
+    await expect(page.locator('html')).toHaveAttribute('lang', 'sk')
+    await page.reload()
+    await expect(page.locator('html')).toHaveAttribute('lang', 'sk')
   })
 
   test('no page is wider than the screen', async ({ page }) => {
@@ -38,6 +45,17 @@ test.describe('Slovak browser', () => {
       expect(overflow, path).toBe(0)
     }
   })
+})
+
+test('switches when the system language changes', async ({ page }) => {
+  await page.goto('./')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'languages', { value: ['sk-SK'], configurable: true })
+    window.dispatchEvent(new Event('languagechange'))
+  })
+  await expect(page.locator('html')).toHaveAttribute('lang', 'sk')
+  await expect(page.getByRole('link', { name: 'Koncovky' }).first()).toBeVisible()
 })
 
 test('navigation marks the current page, moves focus and survives a refresh', async ({ page }) => {

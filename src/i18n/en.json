@@ -2,6 +2,7 @@
   "appName": "Chess Trainer",
   "skipToContent": "Skip to content",
   "language": "Language",
+  "languageSystem": "System",
   "nav": {
     "label": "Main",
     "settings": "Settings"
