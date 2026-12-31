@@ -1,0 +1,154 @@
+{
+  "italian": {
+    "name": "Italian Game",
+    "idea": "Develop quickly, aim the bishop at f7 and castle early. The plans are easy to understand, so it is a good first opening.",
+    "lines": {
+      "quiet": {
+        "name": "Quiet Italian (Giuoco Pianissimo)",
+        "idea": "The pawns on c3 and d3 support the centre. White castles and prepares to push d4 later, when it is well supported."
+      },
+      "two-knights": {
+        "name": "Two Knights Defence",
+        "idea": "Black attacks the e4 pawn at once. White protects it calmly with d3, castles, and gets the same safe setup with c3."
+      }
+    }
+  },
+  "ruy-lopez": {
+    "name": "Ruy Lopez",
+    "idea": "The bishop on b5 puts pressure on the knight that defends e5. White builds up slowly and keeps the pressure for a long time.",
+    "lines": {
+      "closed": {
+        "name": "Closed Variation",
+        "idea": "White keeps the bishop, protects e4 with the rook and prepares d4. The move h3 stops a pin from g4."
+      },
+      "berlin": {
+        "name": "Berlin Defence, quiet line",
+        "idea": "Black attacks e4 instead of asking the bishop to move. With d3 White protects the pawn and avoids an early exchange of queens."
+      }
+    }
+  },
+  "scotch": {
+    "name": "Scotch Game",
+    "idea": "White opens the centre straight away with d4. The pieces get active squares and the game becomes lively.",
+    "lines": {
+      "classical": {
+        "name": "Classical Variation",
+        "idea": "Black attacks the knight on d4 twice. White defends it with the bishop and the c3 pawn, then develops towards f7."
+      },
+      "four-knights": {
+        "name": "Schmidt Variation",
+        "idea": "White exchanges knights on c6, protects e4 with the bishop and castles. The position is open and both sides develop freely."
+      }
+    }
+  },
+  "queens-gambit": {
+    "name": "Queen's Gambit",
+    "idea": "White offers the c4 pawn to pull Black's d5 pawn away from the centre. Black can rarely keep the extra pawn safely.",
+    "lines": {
+      "declined": {
+        "name": "Queen's Gambit Declined",
+        "idea": "Black holds the centre with e6. White pins the knight that protects d5 and develops the remaining pieces behind a solid centre."
+      },
+      "accepted": {
+        "name": "Queen's Gambit Accepted",
+        "idea": "Black takes the pawn. White does not hurry: first development, then e3 wins the pawn back with the bishop."
+      },
+      "slav": {
+        "name": "Slav Defence",
+        "idea": "Black supports d5 with c6 and later takes on c4. White plays a4 to stop b5, so the pawn on c4 can be won back."
+      }
+    }
+  },
+  "london": {
+    "name": "London System",
+    "idea": "White builds almost the same solid setup against everything: pawns on d4 and e3, and the bishop outside them on f4.",
+    "lines": {
+      "main": {
+        "name": "Main setup against d5",
+        "idea": "The pawns on c3, d4 and e3 form a firm triangle. When Black offers to exchange bishops, White steps back to g3 and keeps the structure healthy."
+      },
+      "fianchetto": {
+        "name": "Against the g6 setup",
+        "idea": "Black puts the bishop on g7. White develops calmly, and h3 gives the bishop on f4 a safe square on h2."
+      }
+    }
+  },
+  "sicilian": {
+    "name": "Sicilian Defence",
+    "idea": "Black fights for d4 from the side with the c-pawn. The position is unbalanced, so Black can play for a win.",
+    "lines": {
+      "dragon": {
+        "name": "Dragon Variation",
+        "idea": "The bishop on g7 looks along the long diagonal to the queenside. Black castles and attacks along the open c-file."
+      },
+      "alapin": {
+        "name": "Alapin Variation",
+        "idea": "White prepares d4 with c3. Black attacks e4 at once, places the knight on d5 and then challenges the pawn on e5 with d6."
+      }
+    }
+  },
+  "french": {
+    "name": "French Defence",
+    "idea": "Black builds a solid chain with e6 and d5, then attacks White's centre, most often with c5.",
+    "lines": {
+      "advance": {
+        "name": "Advance Variation",
+        "idea": "White gains space with e5. Black attacks the base of the pawn chain on d4 with the pawn, the knight and the queen."
+      },
+      "classical": {
+        "name": "Classical Variation",
+        "idea": "Black breaks the pin with the bishop. After the exchange of bishops Black has more room and can continue with c5."
+      },
+      "exchange": {
+        "name": "Exchange Variation",
+        "idea": "The position is symmetrical. Black develops naturally, castles and has no problems with the light-squared bishop."
+      }
+    }
+  },
+  "caro-kann": {
+    "name": "Caro-Kann Defence",
+    "idea": "Black supports d5 with c6. It is as solid as the French, but the light-squared bishop can usually come out.",
+    "lines": {
+      "classical": {
+        "name": "Classical Variation",
+        "idea": "The bishop comes out to f5 before e6 is played. The move h6 gives it a safe square on h7, and the knight on d7 stops White's knight from reaching e5 easily."
+      },
+      "advance": {
+        "name": "Advance Variation",
+        "idea": "Black develops the bishop first and only then plays e6. The move c5 attacks White's centre."
+      },
+      "exchange": {
+        "name": "Exchange Variation",
+        "idea": "Black develops the knights and puts pressure on d4. The pawn on d5 is firm and the pieces have good squares."
+      }
+    }
+  },
+  "scandinavian": {
+    "name": "Scandinavian Defence",
+    "idea": "Black attacks e4 on the first move. There is little theory to learn, and Black gets a firm setup with c6.",
+    "lines": {
+      "main": {
+        "name": "Main Line",
+        "idea": "The queen goes to a5, away from the knight. The move c6 gives her a way back, and the bishop comes out to f5."
+      },
+      "quiet": {
+        "name": "White develops with Nf3",
+        "idea": "Nobody chases the queen yet. Black pins the knight from g4, puts pressure on d4 and can castle queenside."
+      }
+    }
+  },
+  "kings-indian": {
+    "name": "King's Indian Defence",
+    "idea": "Black lets White build a large centre, castles quickly and then attacks that centre with e5.",
+    "lines": {
+      "classical": {
+        "name": "Classical Variation",
+        "idea": "When White closes the centre with d5, the knight goes to e7. Black then attacks on the kingside with f5, White on the queenside."
+      },
+      "saemisch": {
+        "name": "Sämisch Variation",
+        "idea": "White supports e4 with f3, but this takes a square from the knight. Black castles and strikes in the centre with e5."
+      }
+    }
+  }
+}

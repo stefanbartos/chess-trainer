@@ -1,0 +1,154 @@
+{
+  "italian": {
+    "name": "Talianska hra",
+    "idea": "Rýchlo vyviňte figúry, namierte strelca na f7 a včas urobte rošádu. Plány sú zrozumiteľné, preto je to dobré prvé otvorenie.",
+    "lines": {
+      "quiet": {
+        "name": "Pokojná talianska hra (Giuoco Pianissimo)",
+        "idea": "Pešiaci na c3 a d3 podporujú centrum. Biely urobí rošádu a pripravuje postup d4 na chvíľu, keď bude dobre podporený."
+      },
+      "two-knights": {
+        "name": "Obrana dvoch jazdcov",
+        "idea": "Čierny hneď napadne pešiaka e4. Biely ho pokojne kryje ťahom d3, urobí rošádu a ťahom c3 dosiahne rovnaké bezpečné postavenie."
+      }
+    }
+  },
+  "ruy-lopez": {
+    "name": "Španielska hra",
+    "idea": "Strelec na b5 tlačí na jazdca, ktorý kryje e5. Biely buduje pozíciu pomaly a dlho udržiava tlak.",
+    "lines": {
+      "closed": {
+        "name": "Zatvorený variant",
+        "idea": "Biely si ponechá strelca, vežou kryje e4 a pripravuje d4. Ťah h3 bráni väzbe z poľa g4."
+      },
+      "berlin": {
+        "name": "Berlínska obrana, pokojný variant",
+        "idea": "Čierny napadne e4 namiesto toho, aby odháňal strelca. Ťahom d3 biely kryje pešiaka a vyhne sa skorej výmene dám."
+      }
+    }
+  },
+  "scotch": {
+    "name": "Škótska hra",
+    "idea": "Biely hneď otvorí centrum ťahom d4. Figúry získajú aktívne polia a hra je živá.",
+    "lines": {
+      "classical": {
+        "name": "Klasický variant",
+        "idea": "Čierny dvakrát napadne jazdca na d4. Biely ho kryje strelcom a pešiakom c3 a potom vyvíja figúry smerom na f7."
+      },
+      "four-knights": {
+        "name": "Schmidtov variant",
+        "idea": "Biely vymení jazdcov na c6, strelcom kryje e4 a urobí rošádu. Pozícia je otvorená a obe strany sa voľne vyvíjajú."
+      }
+    }
+  },
+  "queens-gambit": {
+    "name": "Dámsky gambit",
+    "idea": "Biely ponúka pešiaka c4, aby odlákal čierneho pešiaka d5 z centra. Čierny si pešiaka navyše málokedy bezpečne udrží.",
+    "lines": {
+      "declined": {
+        "name": "Odmietnutý dámsky gambit",
+        "idea": "Čierny drží centrum ťahom e6. Biely viaže jazdca, ktorý kryje d5, a za pevným centrom vyvinie ostatné figúry."
+      },
+      "accepted": {
+        "name": "Prijatý dámsky gambit",
+        "idea": "Čierny vezme pešiaka. Biely sa neponáhľa: najprv vývin, potom ťah e3 a strelec získa pešiaka späť."
+      },
+      "slav": {
+        "name": "Slovanská obrana",
+        "idea": "Čierny podporí d5 ťahom c6 a neskôr berie na c4. Biely hrá a4, aby zabránil b5, a pešiaka na c4 tak môže získať späť."
+      }
+    }
+  },
+  "london": {
+    "name": "Londýnsky systém",
+    "idea": "Biely proti všetkému stavia takmer rovnaké pevné postavenie: pešiaci na d4 a e3 a strelec pred nimi na f4.",
+    "lines": {
+      "main": {
+        "name": "Hlavné postavenie proti d5",
+        "idea": "Pešiaci na c3, d4 a e3 tvoria pevný trojuholník. Keď čierny ponúkne výmenu strelcov, biely ustúpi na g3 a zachová si zdravú štruktúru."
+      },
+      "fianchetto": {
+        "name": "Proti postaveniu s g6",
+        "idea": "Čierny postaví strelca na g7. Biely sa pokojne vyvíja a ťah h3 pripraví strelcovi z f4 bezpečné pole h2."
+      }
+    }
+  },
+  "sicilian": {
+    "name": "Sicílska obrana",
+    "idea": "Čierny bojuje o pole d4 zboku pešiakom c. Pozícia je nesúmerná, takže čierny môže hrať na výhru.",
+    "lines": {
+      "dragon": {
+        "name": "Dračí variant",
+        "idea": "Strelec na g7 pôsobí po dlhej diagonále na dámske krídlo. Čierny urobí rošádu a útočí po otvorenom stĺpci c."
+      },
+      "alapin": {
+        "name": "Alapinov variant",
+        "idea": "Biely pripravuje d4 ťahom c3. Čierny hneď napadne e4, postaví jazdca na d5 a potom ťahom d6 útočí na pešiaka e5."
+      }
+    }
+  },
+  "french": {
+    "name": "Francúzska obrana",
+    "idea": "Čierny postaví pevnú reťaz e6 a d5 a potom útočí na biele centrum, najčastejšie ťahom c5.",
+    "lines": {
+      "advance": {
+        "name": "Postupový variant",
+        "idea": "Biely získa priestor ťahom e5. Čierny útočí na základ pešiakovej reťaze na d4 pešiakom, jazdcom aj dámou."
+      },
+      "classical": {
+        "name": "Klasický variant",
+        "idea": "Čierny zruší väzbu strelcom. Po výmene strelcov má viac miesta a môže pokračovať ťahom c5."
+      },
+      "exchange": {
+        "name": "Výmenný variant",
+        "idea": "Pozícia je súmerná. Čierny sa prirodzene vyvíja, urobí rošádu a nemá problém s bielopoľným strelcom."
+      }
+    }
+  },
+  "caro-kann": {
+    "name": "Obrana Caro-Kann",
+    "idea": "Čierny podporí d5 ťahom c6. Obrana je pevná ako francúzska, ale bielopoľný strelec sa zvyčajne dostane von.",
+    "lines": {
+      "classical": {
+        "name": "Klasický variant",
+        "idea": "Strelec vyjde na f5 ešte pred ťahom e6. Ťah h6 mu pripraví bezpečné pole h7 a jazdec na d7 sťažuje bielemu jazdcovi cestu na e5."
+      },
+      "advance": {
+        "name": "Postupový variant",
+        "idea": "Čierny najprv vyvinie strelca a až potom hrá e6. Ťah c5 útočí na biele centrum."
+      },
+      "exchange": {
+        "name": "Výmenný variant",
+        "idea": "Čierny vyvinie jazdcov a tlačí na d4. Pešiak na d5 stojí pevne a figúry majú dobré polia."
+      }
+    }
+  },
+  "scandinavian": {
+    "name": "Škandinávska obrana",
+    "idea": "Čierny napadne e4 hneď prvým ťahom. Netreba sa učiť veľa teórie a ťahom c6 získa čierny pevné postavenie.",
+    "lines": {
+      "main": {
+        "name": "Hlavný variant",
+        "idea": "Dáma odíde na a5, preč od jazdca. Ťah c6 jej otvorí cestu späť a strelec vyjde na f5."
+      },
+      "quiet": {
+        "name": "Biely vyvíja jazdca na f3",
+        "idea": "Dámu zatiaľ nikto neodháňa. Čierny viaže jazdca z poľa g4, tlačí na d4 a môže urobiť veľkú rošádu."
+      }
+    }
+  },
+  "kings-indian": {
+    "name": "Kráľovská indická obrana",
+    "idea": "Čierny nechá bieleho postaviť veľké centrum, rýchlo urobí rošádu a potom na centrum zaútočí ťahom e5.",
+    "lines": {
+      "classical": {
+        "name": "Klasický variant",
+        "idea": "Keď biely zatvorí centrum ťahom d5, jazdec ide na e7. Čierny potom útočí ťahom f5 na kráľovskom krídle, biely na dámskom."
+      },
+      "saemisch": {
+        "name": "Sämischov variant",
+        "idea": "Biely podporí e4 ťahom f3, tým však berie pole jazdcovi. Čierny urobí rošádu a udrie v centre ťahom e5."
+      }
+    }
+  }
+}

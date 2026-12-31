@@ -21,6 +21,8 @@ test.describe('Slovak browser', () => {
       'tactics',
       'lessons',
       'openings',
+      'openings/italian',
+      'openings/italian/quiet',
       'endgames',
       'board',
       'settings',

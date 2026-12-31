@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { type Backup, makeBackup, parseBackup } from '../data/backup'
-import { db } from '../data/db'
+import { type Backup, makeBackup, parseBackup, readProgress, replaceProgress } from '../data/backup'
 import { Button } from './Button'
 import { Modal } from './Modal'
 
@@ -27,7 +26,7 @@ export function BackupSettings() {
   async function exportProgress() {
     setMessage(null)
     try {
-      download(makeBackup(await db.boards.toArray(), new Date()))
+      download(makeBackup(await readProgress(), new Date()))
     } catch {
       setMessage('exportFailed')
     }
@@ -42,10 +41,7 @@ export function BackupSettings() {
 
   async function restore(backup: Backup) {
     try {
-      await db.transaction('rw', db.boards, async () => {
-        await db.boards.clear()
-        await db.boards.bulkAdd(backup.boards)
-      })
+      await replaceProgress(backup)
       setMessage('imported')
     } catch {
       setMessage('importFailed')
