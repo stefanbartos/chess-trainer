@@ -2,11 +2,14 @@ import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Route, Routes } from 'react-router'
 import { Header } from './components/Header'
-import { modes } from './modes'
 import { ComingSoon } from './pages/ComingSoon'
 import { FreeBoard } from './pages/FreeBoard'
 import { Home } from './pages/Home'
 import { NotFound } from './pages/NotFound'
+import { OpeningDetail } from './pages/OpeningDetail'
+import { OpeningLinePage } from './pages/OpeningLinePage'
+import { OpeningReview } from './pages/OpeningReview'
+import { Openings } from './pages/Openings'
 import { Settings } from './pages/Settings'
 
 export function App() {
@@ -30,9 +33,13 @@ export function App() {
       <main ref={main} id="main" tabIndex={-1} className="mx-auto max-w-5xl px-4 py-8 outline-none">
         <Routes>
           <Route index element={<Home />} />
-          {modes.map(({ id }) => (
+          {(['tactics', 'lessons', 'endgames'] as const).map((id) => (
             <Route key={id} path={id} element={<ComingSoon mode={id} />} />
           ))}
+          <Route path="openings" element={<Openings />} />
+          <Route path="openings/review" element={<OpeningReview />} />
+          <Route path="openings/:opening" element={<OpeningDetail />} />
+          <Route path="openings/:opening/:line" element={<OpeningLinePage />} />
           <Route path="board" element={<FreeBoard />} />
           <Route path="settings" element={<Settings />} />
           <Route path="*" element={<NotFound />} />

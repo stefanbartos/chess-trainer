@@ -92,5 +92,43 @@
     "confirmText": "Everything saved in this browser will be replaced by the backup from {{date}}.",
     "cancel": "Cancel",
     "replace": "Replace"
+  },
+  "openings": {
+    "intro": "Learn a line move by move, then play it from memory. The app brings it back just before you forget it.",
+    "white": "You play White",
+    "black": "You play Black",
+    "youPlay": {
+      "white": "You play White.",
+      "black": "You play Black."
+    },
+    "learned": "{{learned}} of {{total}} lines learned",
+    "reviewDue_one": "{{count}} line to review",
+    "reviewDue_other": "{{count}} lines to review",
+    "reviewTitle": "Opening review",
+    "nothingDue": "Nothing to review today. Come back later, or learn a new line.",
+    "position": "Line {{index}} of {{total}}",
+    "nextLine": "Next line",
+    "all": "All openings",
+    "notLearned": "Not learned yet",
+    "dueToday": "To review today",
+    "learn": "Learn",
+    "practise": "Practise"
+  },
+  "trainer": {
+    "phaseLearn": "Step 1 of 2: follow the moves",
+    "phaseRecall": "Play the line from memory",
+    "playMove": "Play {{move}}",
+    "yourMove": "Your move",
+    "opponent": "The other side is moving",
+    "wrong": "That is not the move in this line.",
+    "tryAgain": "Try again.",
+    "learned": "You have seen the whole line",
+    "startRecall": "Play it from memory",
+    "perfect": "Perfect, no mistakes!",
+    "doneWithMistakes_one": "Finished with {{count}} mistake",
+    "doneWithMistakes_other": "Finished with {{count}} mistakes",
+    "nextReview": "Next review: {{date}}",
+    "again": "Practise again",
+    "saveFailed": "Your browser is not letting the app save progress, so this review was not recorded."
   }
 }

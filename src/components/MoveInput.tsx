@@ -8,9 +8,10 @@ import { Button } from './Button'
 interface Props {
   position: Chess
   onMove: (move: Move) => void
+  disabled?: boolean
 }
 
-export function MoveInput({ position, onMove }: Props) {
+export function MoveInput({ position, onMove, disabled }: Props) {
   const { t } = useTranslation()
   const id = useId()
   const [text, setText] = useState('')
@@ -20,6 +21,7 @@ export function MoveInput({ position, onMove }: Props) {
     <form
       onSubmit={(event) => {
         event.preventDefault()
+        if (disabled) return
         const move = parseTypedMove(position, text)
         setInvalid(!move)
         if (move) {

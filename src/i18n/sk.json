@@ -92,5 +92,47 @@
     "confirmText": "Všetko uložené v tomto prehliadači sa nahradí zálohou z {{date}}.",
     "cancel": "Zrušiť",
     "replace": "Nahradiť"
+  },
+  "openings": {
+    "intro": "Naučte sa variant ťah po ťahu a potom ho zahrajte spamäti. Aplikácia vám ho pripomenie skôr, než ho zabudnete.",
+    "white": "Hráte bielymi",
+    "black": "Hráte čiernymi",
+    "youPlay": {
+      "white": "Hráte bielymi.",
+      "black": "Hráte čiernymi."
+    },
+    "learned": "Naučené varianty: {{learned}} z {{total}}",
+    "reviewDue_one": "{{count}} variant na opakovanie",
+    "reviewDue_few": "{{count}} varianty na opakovanie",
+    "reviewDue_many": "{{count}} variantu na opakovanie",
+    "reviewDue_other": "{{count}} variantov na opakovanie",
+    "reviewTitle": "Opakovanie otvorení",
+    "nothingDue": "Dnes nemáte čo opakovať. Vráťte sa neskôr alebo sa naučte nový variant.",
+    "position": "Variant {{index}} z {{total}}",
+    "nextLine": "Ďalší variant",
+    "all": "Všetky otvorenia",
+    "notLearned": "Ešte nenaučené",
+    "dueToday": "Na zopakovanie dnes",
+    "learn": "Naučiť sa",
+    "practise": "Precvičiť"
+  },
+  "trainer": {
+    "phaseLearn": "Krok 1 z 2: opakujte ukázané ťahy",
+    "phaseRecall": "Zahrajte variant spamäti",
+    "playMove": "Zahrajte {{move}}",
+    "yourMove": "Ste na ťahu",
+    "opponent": "Ťahá súper",
+    "wrong": "Toto nie je ťah z tohto variantu.",
+    "tryAgain": "Skúste to znova.",
+    "learned": "Videli ste celý variant",
+    "startRecall": "Zahrať spamäti",
+    "perfect": "Výborne, bez chyby!",
+    "doneWithMistakes_one": "Hotovo s {{count}} chybou",
+    "doneWithMistakes_few": "Hotovo s {{count}} chybami",
+    "doneWithMistakes_many": "Hotovo s {{count}} chyby",
+    "doneWithMistakes_other": "Hotovo s {{count}} chybami",
+    "nextReview": "Ďalšie opakovanie: {{date}}",
+    "again": "Precvičiť znova",
+    "saveFailed": "Prehliadač nedovoľuje ukladať postup, preto sa toto opakovanie nezapísalo."
   }
 }

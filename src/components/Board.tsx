@@ -8,7 +8,7 @@ import { chessgroundDests, chessgroundMove } from 'chessops/compat'
 import { makeFen } from 'chessops/fen'
 import type { Color, Move, NormalMove } from 'chessops/types'
 import { makeSquare, parseUci } from 'chessops/util'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useReducer, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from './Button'
 import { Modal } from './Modal'
@@ -20,39 +20,22 @@ interface Props {
   position: Chess
   orientation: Color
   lastMove?: Move
-  /** Called with legal moves only. */
-  onMove: (move: Move) => void
+  /** Called with legal moves only. Return false to refuse the move and put the piece back. */
+  onMove: (move: Move) => boolean | void
+  /** Set to false to stop the user from moving. */
+  movable?: boolean
+  /** Move to point out with an arrow. */
+  hint?: Move
 }
 
 /** Board for mouse and touch. Pair it with MoveInput so it also works from the keyboard. */
-export function Board({ position, orientation, lastMove, onMove }: Props) {
+export function Board({ position, orientation, lastMove, onMove, movable = true, hint }: Props) {
   const { t } = useTranslation()
   const element = useRef<HTMLDivElement>(null)
   const board = useRef<Api>(null)
+  // The library has already moved the piece when we refuse a move, so set the position again.
+  const [resyncs, resync] = useReducer((count: number) => count + 1, 0)
   const [promoting, setPromoting] = useState<NormalMove | null>(null)
-
-  /** Makes the board show the real position, also after a cancelled promotion. */
-  const sync = useCallback(() => {
-    board.current?.set({
-      fen: makeFen(position.toSetup()),
-      orientation,
-      turnColor: position.turn,
-      check: position.isCheck(),
-      lastMove: lastMove ? chessgroundMove(lastMove) : [],
-      movable: {
-        free: false,
-        color: position.turn,
-        dests: chessgroundDests(position),
-        events: {
-          after: (from, to) => {
-            const move = parseUci(from + to) as NormalMove
-            if (position.isLegal({ ...move, promotion: 'queen' })) setPromoting(move)
-            else onMove(normalizeMove(position, move))
-          },
-        },
-      },
-    })
-  }, [position, orientation, lastMove, onMove])
 
   useEffect(() => {
     const api = Chessground(element.current!, {
@@ -67,7 +50,29 @@ export function Board({ position, orientation, lastMove, onMove }: Props) {
     }
   }, [])
 
-  useEffect(sync, [sync])
+  useEffect(() => {
+    const [from, to] = hint ? chessgroundMove(hint) : []
+    board.current?.set({
+      fen: makeFen(position.toSetup()),
+      orientation,
+      turnColor: position.turn,
+      check: position.isCheck(),
+      lastMove: lastMove ? chessgroundMove(lastMove) : [],
+      movable: {
+        free: false,
+        color: movable ? position.turn : undefined,
+        dests: chessgroundDests(position),
+        events: {
+          after: (from, to) => {
+            const move = parseUci(from + to) as NormalMove
+            if (position.isLegal({ ...move, promotion: 'queen' })) setPromoting(move)
+            else if (onMove(normalizeMove(position, move)) === false) resync()
+          },
+        },
+      },
+      drawable: { autoShapes: from && to ? [{ orig: from, dest: to, brush: 'green' }] : [] },
+    })
+  }, [position, orientation, lastMove, onMove, movable, hint, resyncs])
 
   const describe = (color: Color) =>
     roles
@@ -92,8 +97,7 @@ export function Board({ position, orientation, lastMove, onMove }: Props) {
           onClose={(value) => {
             const promotion = promotions.find((role) => role === value)
             setPromoting(null)
-            if (promotion) onMove({ ...promoting, promotion })
-            else sync()
+            if (!promotion || onMove({ ...promoting, promotion }) === false) resync()
           }}
         >
           <div className="mt-4 grid grid-cols-2 gap-2">

@@ -1,12 +1,22 @@
 import { describe, expect, it } from 'vitest'
 import { makeBackup, parseBackup } from './backup'
+import { schedule } from './reviews'
 
-const backup = makeBackup([{ id: 'free', moves: ['e2e4', 'c7c5'] }], new Date(0))
+const review = schedule('italian/quiet', undefined, 1, new Date(0))
+const backup = makeBackup(
+  { boards: [{ id: 'free', moves: ['e2e4', 'c7c5'] }], openingReviews: [review] },
+  new Date(0),
+)
 const variant = (change: object) => JSON.stringify({ ...backup, ...change })
 
 describe('parseBackup', () => {
   it('reads back what was exported', () => {
     expect(parseBackup(JSON.stringify(backup))).toEqual(backup)
+  })
+
+  it('reads version 1, which had no openings', () => {
+    const old = variant({ version: 1, openingReviews: undefined })
+    expect(parseBackup(old)).toEqual({ ...backup, openingReviews: [] })
   })
 
   it.each([
@@ -15,13 +25,17 @@ describe('parseBackup', () => {
     ['a file from another app', variant({ app: 'other' })],
     ['a bad date', variant({ exportedAt: 'yesterday' })],
     ['missing progress', variant({ boards: undefined })],
+    ['missing openings', variant({ openingReviews: undefined })],
     ['illegal moves', variant({ boards: [{ id: 'free', moves: ['e2e5'] }] })],
     ['duplicate boards', variant({ boards: [backup.boards[0], backup.boards[0]] })],
+    ['duplicate reviews', variant({ openingReviews: [review, review] })],
+    ['a bad review', variant({ openingReviews: [{ ...review, due: 'soon' }] })],
+    ['an impossible difficulty', variant({ openingReviews: [{ ...review, difficulty: 99 }] })],
   ])('rejects %s', (_, text) => {
     expect(parseBackup(text)).toBe('invalid')
   })
 
   it('recognises a backup from a newer version of the app', () => {
-    expect(parseBackup(variant({ version: 2 }))).toBe('tooNew')
+    expect(parseBackup(variant({ version: 3 }))).toBe('tooNew')
   })
 })
